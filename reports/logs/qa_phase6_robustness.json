@@ -1,0 +1,44 @@
+[
+  {
+    "condition": "baseline_1280x720",
+    "resolution": "1280x720",
+    "detected": false,
+    "mean_vis": 0.0,
+    "drift_2d": null
+  },
+  {
+    "condition": "resized_640x360",
+    "resolution": "640x360",
+    "detected": false,
+    "mean_vis": 0.0,
+    "drift_2d": null
+  },
+  {
+    "condition": "low_res_320x180",
+    "resolution": "320x180",
+    "detected": false,
+    "mean_vis": 0.0,
+    "drift_2d": null
+  },
+  {
+    "condition": "dark_0.35x",
+    "resolution": "1280x720",
+    "detected": false,
+    "mean_vis": 0.0,
+    "drift_2d": null
+  },
+  {
+    "condition": "bright_1.7x",
+    "resolution": "1280x720",
+    "detected": true,
+    "mean_vis": 0.8412,
+    "drift_2d": null
+  },
+  {
+    "condition": "horizontal_flip",
+    "resolution": "1280x720",
+    "detected": false,
+    "mean_vis": 0.0,
+    "drift_2d": null
+  }
+]

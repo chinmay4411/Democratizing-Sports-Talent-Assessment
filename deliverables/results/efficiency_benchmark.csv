@@ -1,0 +1,5 @@
+config,frames_processed,frames_retained,elapsed_sec,effective_fps,ms_per_frame,mean_visibility,mean_2d_landmark_drift_vs_baseline
+"Baseline (complexity=2, 1280x720, stride=1)",90,86,16.927,5.32,188.07,0.8785,0.0
+"Resized (complexity=2, width=640, stride=1)",90,81,16.75,5.37,186.11,0.9154,0.0136
+"Balanced (complexity=1, width=640, stride=1)",90,80,5.054,17.81,56.16,0.9283,0.017
+"Fast (complexity=1, width=640, stride=2)",45,40,2.736,16.45,60.8,0.9299,0.019

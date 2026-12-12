@@ -1,0 +1,27 @@
+{
+  "jump_broadcast": {
+    "train_frames": 1805,
+    "val_frames": 122,
+    "total_loaded_frames": 1927,
+    "train_athletes": 146,
+    "val_athletes": 8,
+    "athlete_overlap_train_val": 0,
+    "slowmotion_pct": 41.26,
+    "pct_visible_2": 84.0,
+    "pct_occluded_1": 15.52,
+    "pct_invisible_0": 0.47
+  },
+  "youtube_skijump": {
+    "train_frames": 2159,
+    "val_frames": 148,
+    "total_loaded_frames": 2307,
+    "train_athletes": 110,
+    "val_athletes": 7,
+    "athlete_overlap_train_val": 0,
+    "slowmotion_pct": 19.51,
+    "pct_visible_2": 78.35,
+    "pct_occluded_1": 21.59,
+    "pct_invisible_0": 0.06,
+    "ski_equipment_rows_separated": 2307
+  }
+}

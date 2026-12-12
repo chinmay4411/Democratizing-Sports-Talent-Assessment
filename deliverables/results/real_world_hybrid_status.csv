@@ -1,0 +1,3 @@
+sport,experiment,status,reason
+long_jump,A/B/C (Synthetic-only / Real-only / Hybrid on Real-world Test),INSUFFICIENT_REAL_WORLD_DATA,real_world_long_jump.csv not found; no labeled real-world videos with ground-truth measurements in repository.
+high_jump,A/B/C (Synthetic-only / Real-only / Hybrid on Real-world Test),INSUFFICIENT_REAL_WORLD_DATA,real_world_high_jump.csv not found; no labeled real-world videos with ground-truth measurements in repository.

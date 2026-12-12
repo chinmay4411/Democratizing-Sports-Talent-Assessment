@@ -1,0 +1,12 @@
+{
+  "cv_rmse_mean": 3.9968028886505635e-15,
+  "cv_rmse_std": 0.0,
+  "train_rmse": 3.941369921363877e-15,
+  "test_rmse": 3.9968028886505635e-15,
+  "train_r2": -77.76875,
+  "test_r2": 0.0,
+  "test_mae": 3.9968028886505635e-15,
+  "training_samples": 160,
+  "test_samples": 40,
+  "trained_at": "2026-12-11T15:24:58.074159"
+}

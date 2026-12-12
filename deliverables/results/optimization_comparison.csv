@@ -1,0 +1,11 @@
+sport,model,scaler,n_features,val_MAE,val_RMSE,val_R2,test_MAE,test_RMSE,test_R2,inference_ms_per_sample
+long_jump,Tuned_DecisionTree,StandardScaler,16,0.3042,0.3831,0.4551,0.3105,0.4175,0.6266,0.139
+long_jump,Tuned_RandomForest,StandardScaler,16,0.2132,0.2891,0.6897,0.2581,0.3421,0.7492,37.871
+long_jump,Tuned_XGBoost,StandardScaler,16,0.1925,0.2727,0.7239,0.2431,0.323,0.7764,0.56
+long_jump,Tuned_XGBoost_FeatureSelected,StandardScaler,8,0.2043,0.2889,0.69,0.2183,0.3059,0.7994,0.534
+long_jump,Optimized_StackingEnsemble,StandardScaler,16,0.1866,0.2377,0.7902,0.1961,0.2617,0.8532,54.261
+high_jump,Tuned_DecisionTree,StandardScaler,16,0.0528,0.0714,0.6181,0.0714,0.0904,0.4945,0.129
+high_jump,Tuned_RandomForest,StandardScaler,16,0.045,0.0608,0.7237,0.0615,0.0773,0.6305,76.285
+high_jump,Tuned_XGBoost,StandardScaler,16,0.0441,0.0574,0.7537,0.0602,0.0736,0.6646,0.521
+high_jump,Tuned_XGBoost_FeatureSelected,StandardScaler,8,0.0484,0.0632,0.7015,0.061,0.0748,0.6538,0.487
+high_jump,Optimized_StackingEnsemble,StandardScaler,16,0.0392,0.047,0.8345,0.0508,0.068,0.7141,68.028

@@ -1,0 +1,105 @@
+{
+  "phase7_feature_engineering_post": [
+    {
+      "test": "utils.calculate_angle_90_and_180",
+      "actual": [
+        90.0,
+        180.0
+      ],
+      "expected": [
+        90.0,
+        180.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "test": "extract_long_jump_controlled_projectile",
+      "actual": [
+        20.0,
+        0.45,
+        0.6667,
+        0.4792,
+        0.85,
+        0.005
+      ],
+      "expected_flight_time_sec": 0.6667,
+      "has_nan": false,
+      "status": "PASS"
+    },
+    {
+      "test": "missing_shoulders_long_jump",
+      "status": "PASS",
+      "detail": "PASS ([20.0, 0.0, 0.0, 0.0, 0.5, 0.0])"
+    },
+    {
+      "test": "missing_right_shoulder_high_jump",
+      "status": "PASS",
+      "detail": "PASS ([20.0, -0.0, 0.5, 168.57881372500077, 0.0, 0.0])"
+    },
+    {
+      "test": "zero_fps_initialization",
+      "status": "PASS",
+      "detail": "PASS_REJECTED: ValueError: fps must be a positive finite number, got 0.0"
+    },
+    {
+      "test": "advanced_lj_and_3d_physics_features",
+      "adv_feature_count": 15,
+      "phys_3d_shape": [
+        15
+      ],
+      "has_nan": false,
+      "status": "PASS"
+    }
+  ],
+  "phase8_negative_edge_cases_post": [
+    {
+      "case": "degenerate_25B_webm_stub",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Unable to read uploaded video file. It may be corrupted, empty, or unsupported.",
+      "leaks_backslash_path": false
+    },
+    {
+      "case": "black_frames_no_athlete_mp4",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility.",
+      "leaks_backslash_path": false
+    },
+    {
+      "case": "black_frames_no_athlete_avi",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility.",
+      "leaks_backslash_path": false
+    },
+    {
+      "case": "ultra_short_2frame_mp4",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility.",
+      "leaks_backslash_path": false
+    },
+    {
+      "case": "corrupted_bytes_mp4",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Unable to read uploaded video file. It may be corrupted, empty, or unsupported.",
+      "leaks_backslash_path": false
+    },
+    {
+      "case": "empty_0B_mp4",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Unable to read uploaded video file. It may be corrupted, empty, or unsupported.",
+      "leaks_backslash_path": false
+    },
+    {
+      "case": "invalid_extension_txt",
+      "http_status": 400,
+      "status": "PASS",
+      "error_message": "Invalid file type. Use MP4, AVI, MOV, or WEBM",
+      "leaks_backslash_path": false
+    }
+  ]
+}

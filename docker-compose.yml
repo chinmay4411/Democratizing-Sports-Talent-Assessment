@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Flask Video Analysis & Biomechanics REST API
+  api-flask:
+    build: .
+    container_name: sports-biomechanics-flask
+    command: python app.py
+    ports:
+      - "3456:3456"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./frontend/dist:/app/frontend/dist
+      - ./data:/app/data
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3456
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+
+  # FastAPI Deep Learning Inference Server
+  api-fastapi:
+    build: .
+    container_name: sports-biomechanics-fastapi
+    command: python run_api.py
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - DEVICE=cpu
+      - LOG_LEVEL=INFO
+    restart: unless-stopped

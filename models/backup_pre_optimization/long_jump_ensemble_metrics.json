@@ -1,0 +1,40 @@
+{
+  "sport": "long_jump",
+  "model_type": "Stacking",
+  "feature_columns": [
+    "takeoff_angle",
+    "horizontal_velocity",
+    "flight_time",
+    "knee_power_index",
+    "com_max_height",
+    "landing_stability",
+    "vel_x_time",
+    "vel_x_angle",
+    "power_x_height",
+    "vel_squared",
+    "flight_squared",
+    "angle_sin",
+    "angle_cos",
+    "stability_inv",
+    "vel_power",
+    "momentum_proxy"
+  ],
+  "raw_feature_columns": [
+    "takeoff_angle",
+    "horizontal_velocity",
+    "flight_time",
+    "knee_power_index",
+    "com_max_height",
+    "landing_stability"
+  ],
+  "target": "distance",
+  "test_r2": 0.850461,
+  "test_rmse": 0.255972,
+  "test_mae": 0.197945,
+  "cv_r2_mean": 0.780708,
+  "cv_r2_std": 0.057213,
+  "cv_rmse_mean": 0.269691,
+  "training_samples": 250,
+  "total_features": 16,
+  "timestamp": "2026-03-27T13:03:55.161512"
+}

@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOMEX PRO — Sports Biomechanics & Live Performance Monitoring</title>
+  <meta name="description" content="Professional sports performance analysis platform with live camera monitoring, real-time 33-point pose estimation, joint kinematics telemetry, and predictive technique diagnostics." />
+  <link rel="stylesheet" href="./src/style.css" />
+  <!-- MediaPipe Pose and Camera utilities for in-browser real-time computer vision -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- ─── Top Navigation Bar ─────────────────────────────────────────── -->
+  <header class="topbar" id="app-topbar">
+    <div class="topbar-left">
+      <a href="#" class="brand-badge" id="brand-link">
+        <div class="brand-logo-box">⚡</div>
+        <div class="brand-title">BIOMEX <span style="color: var(--accent-lime);">PRO</span></div>
+        <span class="brand-tag">PERFORMANCE SUITE</span>
+      </a>
+
+      <div class="nav-breadcrumbs" id="topbar-breadcrumbs">
+        <span>SUITE</span>
+        <span>/</span>
+        <span class="breadcrumb-active" id="active-breadcrumb-title">OVERVIEW</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Athlete Selector -->
+      <div class="topbar-picker">
+        <span>ATHLETE:</span>
+        <select class="topbar-select" id="topbar-athlete-select">
+          <option value="">-- All Athletes --</option>
+        </select>
+      </div>
+
+      <!-- Sport Selector -->
+      <div class="topbar-picker">
+        <span>SPORT:</span>
+        <select class="topbar-select" id="topbar-sport-select">
+          <option value="long_jump">Long Jump</option>
+          <option value="high_jump">High Jump</option>
+          <option value="sprint">Sprint / Track</option>
+          <option value="plyometric">Squat / Plyometrics</option>
+        </select>
+      </div>
+
+      <!-- Live Monitoring Status Pill -->
+      <div class="status-pill status-idle" id="global-status-pill">
+        <span class="status-indicator-dot"></span>
+        <span id="global-status-text">STANDBY</span>
+      </div>
+
+      <!-- User Profile Action -->
+      <button class="btn-user-profile" id="btn-topbar-user">
+        <span>👤</span>
+        <span id="user-display-label">Sign In / Account</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── Application Body Layout ────────────────────────────────────── -->
+  <div class="app-layout">
+
+    <!-- ── Left Collapsible Sidebar Navigation ── -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-nav">
+        <div class="nav-section-title">Analysis & Tracking</div>
+
+        <button class="nav-item active" id="nav-btn-overview" data-view="view-overview">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span class="nav-label">Overview</span>
+        </button>
+
+        <button class="nav-item" id="nav-btn-live-monitoring" data-view="view-live-monitoring">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span class="nav-label">Live Monitoring</span>
+        </button>
+
+        <button class="nav-item" id="nav-btn-athletes" data-view="view-athletes">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span class="nav-label">Athletes</span>
+        </button>
+
+        <button class="nav-item" id="nav-btn-training-sessions" data-view="view-training-sessions">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span class="nav-label">Training Sessions</span>
+        </button>
+
+        <button class="nav-item" id="nav-btn-performance-analytics" data-view="view-performance-analytics">
+          <svg class="nav-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="nav-label">Performance Analytics</span>
+        </button>
+
+        <button class="nav-item" id="nav-btn-video-analysis" data-view="view-video-analysis">
+          <svg class="nav-icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          <span class="nav-label">Video Analysis</span>
+        </button>
+
+        <div class="nav-section-title" style="margin-top: 10px;">Management</div>
+
+        <button class="nav-item" id="nav-btn-reports" data-view="view-reports">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span class="nav-label">Reports</span>
+        </button>
+
+        <button class="nav-item" id="nav-btn-settings" data-view="view-settings">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-sidebar-toggle" id="btn-toggle-sidebar" title="Toggle Sidebar">
+          <span>⇄</span>
+          <span class="toggle-text">Collapse Menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Center Workspace ── -->
+    <main class="workspace" id="main-workspace">
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 1: OVERVIEW DASHBOARD
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel active" id="view-overview">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Athletic Performance Overview</h1>
+            <div class="view-subheading">Aggregated training data, monitored sessions, and biomechanical technique progression</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-overview-refresh">↻ Refresh Data</button>
+            <button class="btn-pro btn-pro-primary btn-pro-sm" id="btn-overview-start-mon">● Start Live Session</button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Telemetry Cards -->
+        <div class="overview-kpi-grid">
+          <div class="kpi-card" id="kpi-athletes">
+            <div class="kpi-label">Registered Athletes</div>
+            <div class="kpi-val mono-num" id="overview-val-athletes">0</div>
+            <div class="kpi-sub">Database Roster Active</div>
+          </div>
+          <div class="kpi-card" id="kpi-sessions">
+            <div class="kpi-label">Training Sessions Completed</div>
+            <div class="kpi-val mono-num" id="overview-val-sessions">0</div>
+            <div class="kpi-sub">Telemetry Logged</div>
+          </div>
+          <div class="kpi-card" id="kpi-monitored">
+            <div class="kpi-label">Active Monitored Streams</div>
+            <div class="kpi-val mono-num" id="overview-val-active-mon" style="color: var(--accent-lime);">0</div>
+            <div class="kpi-sub" id="overview-mon-status-label">Standby Mode</div>
+          </div>
+          <div class="kpi-card" id="kpi-avg-score">
+            <div class="kpi-label">Avg Technique Score</div>
+            <div class="kpi-val mono-num" id="overview-val-avg-score">--</div>
+            <div class="kpi-sub" id="overview-score-sub">Historical Baseline</div>
+          </div>
+        </div>
+
+        <!-- 2 Column Tables -->
+        <div class="overview-two-col">
+          <!-- Recent Training Sessions Table -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <span class="pro-card-title">Recent Training Sessions</span>
+              <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-view-all-sessions">View All</button>
+            </div>
+            <div class="pro-table-wrapper">
+              <table class="pro-table" id="table-overview-sessions">
+                <thead>
+                  <tr>
+                    <th>Session Name</th>
+                    <th>Athlete</th>
+                    <th>Sport</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-overview-sessions">
+                  <!-- Populated dynamically or empty state -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Biomechanical Assessments Table -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <span class="pro-card-title">Recent Technique Assessments</span>
+              <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-view-all-assessments">View Analysis</button>
+            </div>
+            <div class="pro-table-wrapper">
+              <table class="pro-table" id="table-overview-assessments">
+                <thead>
+                  <tr>
+                    <th>Date / Time</th>
+                    <th>Discipline</th>
+                    <th>Technique Score</th>
+                    <th>Grade</th>
+                    <th>Predicted Metric</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-overview-assessments">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Trend Line -->
+        <div class="pro-card" style="margin-top: 16px;">
+          <div class="pro-card-header">
+            <span class="pro-card-title">Biomechanical Technique Progression Over Time</span>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Measured ML technique scores (0-100)</span>
+          </div>
+          <div style="height: 180px; width: 100%;">
+            <canvas id="overview-progression-canvas" style="width: 100%; height: 100%;"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 2: LIVE CAMERA MONITORING (PRIMARY FEATURE)
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-live-monitoring">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Live Camera Monitoring & Biomechanics Telemetry</h1>
+            <div class="view-subheading">In-browser real-time skeletal tracking, live joint angular kinematic feedback, and synchronized session recording</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-cam-switch-mode">Flip Camera Feed</button>
+          </div>
+        </div>
+
+        <div class="monitoring-layout">
+          <!-- Central Stage: Video Preview & Pose Canvas -->
+          <div class="camera-stage-container">
+            <!-- Top Toolbar -->
+            <div class="camera-top-toolbar">
+              <div class="cam-toolbar-left">
+                <select class="cam-select" id="cam-device-select" title="Camera Device">
+                  <option value="">Default Web Camera</option>
+                </select>
+                <span class="cam-sport-badge" id="cam-sport-badge">DISCIPLINE: LONG JUMP</span>
+              </div>
+
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span class="osd-chip" id="chip-fps">00 FPS</span>
+                <span class="osd-chip" id="chip-conf">CONF: 0%</span>
+              </div>
+            </div>
+
+            <!-- Video & Canvas Area -->
+            <div class="cam-feed-wrapper" id="cam-feed-wrapper">
+              <video id="live-video-element" autoplay playsinline muted></video>
+              <canvas id="live-pose-canvas"></canvas>
+
+              <!-- OSD Overlays -->
+              <div class="cam-osd-overlay" id="cam-osd-overlay">
+                <div class="osd-chip" id="osd-active-athlete">ATHLETE: [UNASSIGNED]</div>
+                <div class="osd-chip osd-rec-chip" id="osd-rec-badge" style="display: none;">
+                  <span class="status-indicator-dot" style="background:#FFF;"></span>
+                  <span>REC IN PROGRESS</span>
+                </div>
+              </div>
+
+              <!-- Offline / Permission / Error Overlay -->
+              <div class="camera-offline-overlay" id="camera-offline-overlay">
+                <div class="camera-offline-icon">📹</div>
+                <div class="pro-empty-title" id="cam-overlay-title">Camera Feed Inactive</div>
+                <div class="pro-empty-desc" id="cam-overlay-desc">
+                  Click 'Start Monitoring' to initialize the camera stream and activate real-time skeletal pose estimation.
+                </div>
+                <button class="btn-pro btn-pro-primary" id="btn-overlay-start-cam">
+                  ▶ Start Live Monitoring
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Action Controls -->
+            <div class="camera-bottom-toolbar">
+              <div class="cam-actions-group">
+                <button class="btn-pro btn-pro-primary" id="btn-toggle-cam">
+                  ▶ Start Monitoring
+                </button>
+                <button class="btn-pro btn-pro-danger" id="btn-start-record" disabled>
+                  ● Start Recording
+                </button>
+                <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-pause-record" style="display: none;">
+                  ⏸ Pause
+                </button>
+                <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-stop-record" style="display: none;">
+                  ⏹ Stop Recording
+                </button>
+              </div>
+
+              <div class="cam-actions-group">
+                <div class="rec-timer-display" id="rec-timer-display">REC 00:00:00</div>
+                <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-clear-events" title="Clear event log">
+                  Clear Log
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Kinematic Telemetry & Event Log -->
+          <div class="monitoring-sidebar-col">
+            <!-- Angular Telemetry Card -->
+            <div class="telemetry-card">
+              <div class="pro-card-header">
+                <span class="pro-card-title">Live Joint Kinematics</span>
+                <span style="font-size: 0.68rem; color: var(--accent-lime);" id="telemetry-tracking-state">TRACKING: OFF</span>
+              </div>
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <div class="telemetry-label">Knee Joint Angle</div>
+                  <div class="telemetry-value mono-num" id="live-knee-angle">--°</div>
+                  <div class="telemetry-sub" id="live-knee-phase">Neutral</div>
+                </div>
+                <div class="telemetry-item">
+                  <div class="telemetry-label">Hip Joint Angle</div>
+                  <div class="telemetry-value mono-num" id="live-hip-angle">--°</div>
+                  <div class="telemetry-sub" id="live-hip-phase">Neutral</div>
+                </div>
+                <div class="telemetry-item">
+                  <div class="telemetry-label">Torso / Trunk Lean</div>
+                  <div class="telemetry-value mono-num" id="live-torso-angle">--°</div>
+                  <div class="telemetry-sub">Rel to Vertical</div>
+                </div>
+                <div class="telemetry-item">
+                  <div class="telemetry-label">Movement Speed</div>
+                  <div class="telemetry-value mono-num" id="live-speed-val">N/A</div>
+                  <div class="telemetry-sub">Requires Calibration</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Movement Event Stream -->
+            <div class="event-log-container">
+              <div class="event-log-header">
+                <span>Movement Event Stream</span>
+                <span id="event-count-badge">0 Events</span>
+              </div>
+              <div class="event-log-list" id="live-event-log-list">
+                <div class="event-log-item" style="border-left-color: var(--text-muted); color: var(--text-muted);">
+                  <span class="event-time">--:--:--</span>
+                  <span>Awaiting movement detection events...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 3: ATHLETES ROSTER
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-athletes">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Athlete Directory & Biometric Profiles</h1>
+            <div class="view-subheading">Registered athletic roster, baseline anthropometrics, and training logs</div>
+          </div>
+          <button class="btn-pro btn-pro-primary btn-pro-sm" id="btn-open-create-athlete">
+            + Register New Athlete
+          </button>
+        </div>
+
+        <div class="pro-card">
+          <div class="pro-table-wrapper">
+            <table class="pro-table" id="table-athletes-roster">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Primary Discipline</th>
+                  <th>Height</th>
+                  <th>Weight</th>
+                  <th>Competitive Level</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-athletes-roster">
+                <!-- Loaded from API -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 4: TRAINING SESSIONS
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-training-sessions">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Recorded Training Sessions</h1>
+            <div class="view-subheading">Historical sessions, recorded video trials, and calculated summary metrics</div>
+          </div>
+          <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-refresh-sessions">
+            ↻ Refresh List
+          </button>
+        </div>
+
+        <div class="pro-card">
+          <div class="pro-table-wrapper">
+            <table class="pro-table" id="table-training-sessions">
+              <thead>
+                <tr>
+                  <th>Session Title</th>
+                  <th>Athlete</th>
+                  <th>Sport</th>
+                  <th>Duration</th>
+                  <th>Recorded Video</th>
+                  <th>Status</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-training-sessions">
+                <!-- Loaded from API -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 5: PERFORMANCE ANALYTICS
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-performance-analytics">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Sports Performance Analytics</h1>
+            <div class="view-subheading">Kinematic trends, technique score evolution, and biomechanical symmetry</div>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);" id="analytics-data-status">
+            Live Database Synced
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+          <!-- Technique Score History Chart -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <span class="pro-card-title">Technique Score Evolution (0-100)</span>
+            </div>
+            <div style="height: 240px;">
+              <canvas id="analytics-score-canvas" style="width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+
+          <!-- Angular Distribution Chart -->
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <span class="pro-card-title">Takeoff vs Knee Angle Correlation</span>
+            </div>
+            <div style="height: 240px;">
+              <canvas id="analytics-angles-canvas" style="width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparative Summary Table -->
+        <div class="pro-card">
+          <div class="pro-card-header">
+            <span class="pro-card-title">Completed Trial Comparisons</span>
+          </div>
+          <div class="pro-table-wrapper">
+            <table class="pro-table" id="table-analytics-trials">
+              <thead>
+                <tr>
+                  <th>Trial ID</th>
+                  <th>Athlete</th>
+                  <th>Discipline</th>
+                  <th>Approach Speed</th>
+                  <th>Takeoff Angle</th>
+                  <th>Jump Distance/Height</th>
+                  <th>Score</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-analytics-trials">
+                <!-- Loaded from API -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 6: VIDEO ANALYSIS STUDIO (EXISTING PIPELINE PRESERVED)
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-video-analysis">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Olympic Video Biomechanics Studio</h1>
+            <div class="view-subheading">Upload recorded video for 33-point BlazePose tracking, kinematic calculus, and ML predictive scoring</div>
+          </div>
+          <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-load-demo-trial">
+            ⚡ Load Demo Trial
+          </button>
+        </div>
+
+        <div class="analysis-studio-grid">
+          <!-- Left Column: Upload & Control -->
+          <div>
+            <div class="pro-card" style="margin-bottom: 14px;">
+              <div class="pro-card-header">
+                <span class="pro-card-title">1. Discipline & Footage Input</span>
+              </div>
+
+              <!-- Sport buttons -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+                <button class="btn-pro btn-pro-secondary btn-sport active" id="btn-studio-sport-lj" data-sport="long_jump">
+                  🏃 Long Jump
+                </button>
+                <button class="btn-pro btn-pro-secondary btn-sport" id="btn-studio-sport-hj" data-sport="high_jump">
+                  🦘 High Jump
+                </button>
+              </div>
+
+              <!-- Dropzone -->
+              <div class="dropzone-pro" id="studio-dropzone">
+                <input type="file" id="studio-file-input" accept="video/mp4,video/avi,video/quicktime,video/webm" style="display: none;" />
+                <div class="dropzone-icon">📹</div>
+                <div class="dropzone-title" id="studio-dropzone-text">Select or drop athlete video</div>
+                <div class="dropzone-hint">Supports MP4, MOV, AVI, WEBM up to 100MB</div>
+              </div>
+
+              <!-- Preview Player -->
+              <div style="display: none; margin-bottom: 12px;" id="studio-preview-box">
+                <video id="studio-video-player" controls playsinline style="width: 100%; border-radius: var(--radius-xs); max-height: 200px; background: #000;"></video>
+              </div>
+
+              <!-- CTA -->
+              <button class="btn-pro btn-pro-primary" id="btn-run-full-analysis" style="width: 100%;">
+                ⚡ Execute Deep Biomechanics Pipeline
+              </button>
+
+              <!-- Visible Error Banner -->
+              <div id="studio-error-banner" style="display: none; margin-top: 10px; padding: 10px; background: rgba(239,68,68,0.14); border: 1px solid #EF4444; border-radius: var(--radius-xs); color: #FCA5A5; font-size: 0.78rem;"></div>
+
+              <!-- Progress Stepper -->
+              <div class="stepper-pro" id="studio-stepper" style="display: none;">
+                <div class="stepper-item" id="studio-step-1">
+                  <span class="stepper-dot">1</span>
+                  <span>MediaPipe BlazePose 33-point Tracking</span>
+                </div>
+                <div class="stepper-item" id="studio-step-2">
+                  <span class="stepper-dot">2</span>
+                  <span>Kinematic Velocity & Angle Calculus</span>
+                </div>
+                <div class="stepper-item" id="studio-step-3">
+                  <span class="stepper-dot">3</span>
+                  <span>ML Technique Regression Scoring</span>
+                </div>
+                <div class="stepper-item" id="studio-step-4">
+                  <span class="stepper-dot">4</span>
+                  <span>Automated Sports Science Report</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Diagnostic Results -->
+          <div>
+            <!-- Master Score Banner -->
+            <div class="score-banner-pro">
+              <div class="score-main-group">
+                <div class="score-number-pro mono-num" id="studio-score-num">88.5</div>
+                <div>
+                  <div class="score-badge-grade" id="studio-score-grade">GRADE A // EXCELLENT</div>
+                  <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px;" id="studio-score-desc">
+                    High collegiate technique with strong horizontal velocity and optimal takeoff flight trajectory.
+                  </div>
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;" id="studio-predicted-label">Predicted Distance</div>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #FFFFFF;" class="mono-num" id="studio-predicted-val">7.42 m</div>
+                <div style="font-size: 0.68rem; color: var(--accent-lime);" id="studio-predicted-sub">Elite: 8.50m (87.3%)</div>
+              </div>
+            </div>
+
+            <!-- Kinematics 6-Cell Grid -->
+            <div class="metrics-grid-pro" id="studio-metrics-grid">
+              <!-- Dynamically rendered -->
+            </div>
+
+            <!-- COM Trajectory Canvas -->
+            <div class="canvas-card-pro">
+              <div class="canvas-header-pro">
+                <span>Center of Mass (COM) Flight Trajectory Curve</span>
+                <span style="font-size: 0.68rem; color: var(--text-muted);">Normalized Coordinates</span>
+              </div>
+              <div class="canvas-container-pro">
+                <canvas id="studio-com-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Radar Technique Balance Canvas -->
+            <div class="canvas-card-pro">
+              <div class="canvas-header-pro">
+                <span>Multi-Axis Technique Balance Radar</span>
+                <span style="font-size: 0.68rem; color: var(--accent-lime);">Dashed: Benchmark</span>
+              </div>
+              <div class="canvas-container-pro">
+                <canvas id="studio-radar-canvas"></canvas>
+              </div>
+            </div>
+
+            <!-- Targeted Drills & Action Plan -->
+            <div class="pro-card">
+              <div class="pro-card-header">
+                <span class="pro-card-title">Targeted Drills & Coaching Feedback</span>
+                <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-studio-download-json">
+                  ⬇ Export JSON Report
+                </button>
+              </div>
+              <div id="studio-drills-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Dynamically rendered -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 7: REPORTS
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-reports">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">Technical Reports & Export Center</h1>
+            <div class="view-subheading">Generate and export scientific reports for athletes, coaches, and federations</div>
+          </div>
+        </div>
+
+        <div class="pro-card">
+          <div class="pro-card-header">
+            <span class="pro-card-title">Available Performance Reports</span>
+          </div>
+          <div class="pro-empty-state" id="reports-empty-state">
+            <div class="pro-empty-icon">📊</div>
+            <div class="pro-empty-title">Export Comprehensive Biomechanics Dossier</div>
+            <div class="pro-empty-desc">
+              All completed video analyses and recorded live monitoring sessions can be exported with kinematic telemetry in standard JSON format.
+            </div>
+            <button class="btn-pro btn-pro-primary" id="btn-export-all-reports">
+              ⬇ Download Latest Session JSON Report
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════════════════
+           VIEW 8: SETTINGS
+           ════════════════════════════════════════════════════════════════ -->
+      <section class="view-panel" id="view-settings">
+        <div class="view-header">
+          <div>
+            <h1 class="view-heading">System & Camera Hardware Settings</h1>
+            <div class="view-subheading">Device configuration, calibration parameters, and API server diagnostics</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <span class="pro-card-title">Camera Hardware Configuration</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Video Input Device</label>
+              <select class="form-input" id="settings-camera-select">
+                <option value="">Default Web Camera</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Stream Resolution Preset</label>
+              <select class="form-input" id="settings-resolution-select">
+                <option value="1280x720" selected>720p HD (1280 x 720) - Recommended</option>
+                <option value="1920x1080">1080p Full HD (1920 x 1080)</option>
+                <option value="640x480">480p Standard (640 x 480) - High FPS</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Frame Rate</label>
+              <select class="form-input" id="settings-fps-select">
+                <option value="30">30 FPS (Standard Webcam)</option>
+                <option value="60" selected>60 FPS (High-Speed Sports Capture)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Distance Calibration (Pixels per Meter)</label>
+              <input type="number" class="form-input" id="settings-ppm-input" value="120" placeholder="120" />
+            </div>
+            <button class="btn-pro btn-pro-primary btn-pro-sm" id="btn-save-settings">
+              Save Settings
+            </button>
+            <span id="settings-save-status" style="margin-left: 10px; font-size: 0.75rem; color: var(--accent-lime); display: none;">✓ Settings saved</span>
+          </div>
+
+          <div class="pro-card">
+            <div class="pro-card-header">
+              <span class="pro-card-title">Backend Pipeline Diagnostics</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem;">
+              <div>
+                <span style="color: var(--text-muted);">FLASK CORE ENGINE:</span>
+                <span class="mono-num" id="diag-flask-status" style="color: var(--accent-lime); margin-left: 8px;">ONLINE (Port 3456)</span>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">DATABASE BACKEND:</span>
+                <span class="mono-num" style="color: var(--accent-lime); margin-left: 8px;">SQLite (sports_ai.db)</span>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">LOCAL POSE INFERENCE:</span>
+                <span class="mono-num" id="diag-cv-model" style="color: var(--accent-cyan); margin-left: 8px;">MediaPipe Pose (In-Browser WebAssembly)</span>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">DEEP LEARNING &amp; ML MODELS:</span>
+                <span class="mono-num" style="color: var(--accent-lime); margin-left: 8px;">StackingEnsemble / Ridge v3 + PyTorch APNet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── Modal 1: Post-Recording Session Review ─────────────────────── -->
+  <div class="modal-overlay" id="modal-session-review">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Session Footage Review & Storage</h3>
+        <button class="modal-close" id="btn-close-review-modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <video id="review-video-player" controls playsinline style="width: 100%; max-height: 280px; background: #000; border-radius: var(--radius-xs); margin-bottom: 14px;"></video>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+          <div>
+            <label class="form-label">Session Title</label>
+            <input type="text" class="form-input" id="review-session-name" value="Live Training Trial" />
+          </div>
+          <div>
+            <label class="form-label">Assign to Athlete</label>
+            <select class="form-input" id="review-athlete-select">
+              <option value="">-- Unassigned Athlete --</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; background: var(--bg-deep); padding: 8px 12px; border-radius: var(--radius-xs); margin-bottom: 14px;">
+          <div><span style="color: var(--text-muted);">Duration:</span> <span class="mono-num" id="review-duration-text">0.0s</span></div>
+          <div><span style="color: var(--text-muted);">Sport:</span> <span id="review-sport-text">Long Jump</span></div>
+          <div><span style="color: var(--text-muted);">File Format:</span> <span class="mono-num">video/webm</span></div>
+        </div>
+
+        <!-- Analysis Progress Stepper (Hidden by default) -->
+        <div id="review-upload-status" style="display: none; padding: 10px; background: var(--accent-lime-dim); border: 1px solid rgba(16,185,129,0.3); border-radius: var(--radius-xs); font-size: 0.8rem; color: var(--accent-lime); margin-bottom: 10px;">
+          Uploading footage and executing biomechanical analysis...
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-download-recorded-webm">
+          ⬇ Download .webm
+        </button>
+        <button class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-save-session-db">
+          ☁ Save Session
+        </button>
+        <button class="btn-pro btn-pro-primary btn-pro-sm" id="btn-analyze-recorded-video">
+          ⚡ Run Deep Biomechanics AI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Modal 2: Register New Athlete ──────────────────────────────── -->
+  <div class="modal-overlay" id="modal-create-athlete">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Register Athlete Profile</h3>
+        <button class="modal-close" id="btn-close-athlete-modal">&times;</button>
+      </div>
+
+      <form id="form-create-athlete">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="ath-input-name" placeholder="e.g. Alex Powell" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Primary Discipline</label>
+            <select class="form-input" id="ath-input-sport">
+              <option value="long_jump">Long Jump</option>
+              <option value="high_jump">High Jump</option>
+              <option value="sprint">Sprint / Track</option>
+              <option value="plyometric">Squat / Plyometrics</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label">Height (cm)</label>
+              <input type="number" class="form-input" id="ath-input-height" placeholder="185" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Weight (kg)</label>
+              <input type="number" class="form-input" id="ath-input-weight" placeholder="78" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Competitive Level</label>
+            <select class="form-input" id="ath-input-level">
+              <option value="beginner">Youth / Developmental</option>
+              <option value="intermediate" selected>High School / Club</option>
+              <option value="advanced">Collegiate / Varsity</option>
+              <option value="elite">National / Olympic Level</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-pro btn-pro-secondary btn-pro-sm" id="btn-cancel-create-athlete">Cancel</button>
+          <button type="submit" class="btn-pro btn-pro-primary btn-pro-sm" id="btn-submit-create-athlete">Register Athlete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ─── Modal 3: User Auth (Login/Register) ────────────────────────── -->
+  <div class="modal-overlay" id="modal-auth">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="auth-title">Coach & Athlete Access</h3>
+        <button class="modal-close" id="btn-close-auth-modal">&times;</button>
+      </div>
+
+      <div style="padding: 12px 18px 0; display: flex; gap: 8px;">
+        <button class="btn-pro btn-pro-secondary btn-pro-sm" style="flex: 1;" id="btn-auth-tab-login">Login</button>
+        <button class="btn-pro btn-pro-secondary btn-pro-sm" style="flex: 1;" id="btn-auth-tab-register">Register</button>
+      </div>
+
+      <form id="form-auth">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="input-auth-email" placeholder="coach@athletics.org" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="input-auth-password" placeholder="••••••••" required />
+          </div>
+
+          <div class="form-group" id="group-auth-role" style="display: none;">
+            <label class="form-label">Role</label>
+            <select class="form-input" id="input-auth-role">
+              <option value="athlete">Athlete</option>
+              <option value="coach">Coach</option>
+            </select>
+          </div>
+
+          <div id="auth-error-msg" style="display: none; color: var(--accent-red); font-size: 0.75rem; margin-top: 6px;"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn-pro btn-pro-primary btn-pro-sm" id="btn-submit-auth" style="width: 100%;">
+            Sign In
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Application Bundle -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+experiment,n_train_frames,n_eval_frames,norm_MPJPE,PCK_0.10_pct,PCK_0.20_pct
+A_JumpBroadcast_Train_Only,1744,115,0.6177,7.61,24.78
+B_YouTubeSkijump_ZeroShot,2129,115,1.3487,1.52,5.0
+C_Combined_JB_Plus_Skijump,3873,115,0.6619,5.22,22.17

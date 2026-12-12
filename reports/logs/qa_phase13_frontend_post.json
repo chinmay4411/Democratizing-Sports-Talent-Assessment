@@ -1,0 +1,73 @@
+{
+  "url": "http://127.0.0.1:65240/app",
+  "checks": [
+    {
+      "feature": "overview_initial_load",
+      "status": "PASS",
+      "detail": "{'athletes': '0', 'sessions': '0', 'avg': '0.0', 'bread': 'OVERVIEW', 'progInk': True}"
+    },
+    {
+      "feature": "sidebar_collapse_toggle",
+      "status": "PASS",
+      "detail": "collapsed_toggled=True"
+    },
+    {
+      "feature": "auth_modal_workflow",
+      "status": "PASS",
+      "detail": "open=True, role_display=block, still_open=False, label=qa_ui_user@test.com"
+    },
+    {
+      "feature": "create_athlete_and_roster",
+      "status": "PASS",
+      "detail": "in_roster=True"
+    },
+    {
+      "feature": "live_monitoring_controls_state",
+      "status": "PASS",
+      "detail": "{'bread': 'LIVE MONITORING', 'osd': 'ATHLETE: QA BROWSER RUNNER', 'speed': 'N/A', 'recDisabled': True}"
+    },
+    {
+      "feature": "video_studio_real_upload_lj",
+      "status": "PASS",
+      "detail": "selected=Selected: ui_sample_jump.mp4 (2.2 MB), result={'score': '82.5', 'grade': 'GRADE B+ // ADVANCED', 'desc': 'Strong performance showing 3 major strengths and 2 key areas for improvement. Continue refining technique to reach elite level. | Model: Optimized_StackingEnsemble (optimized_v2) | 5243.74 ms | Visibility: 90.0% (OOD_WARNING) [AI Estimate \u2014 Not Verified Ground Truth]', 'pred': '7.01 m', 'metricsCount': 6, 'drillsText': 'Strength: Excellent takeoff angle\\nExcellent takeoff angle - optimized projection\\nStrength: Good flight time\\nGood flight time - effective air phase\\nStrength: Stable landing technique\\nStable landing technique\\nImprovement Priority #1\\nIncrease approach run speed - Work on acceleration drills and sprint mechanics\\nImprovement Priority #2\\nImprove explosive leg strength - Incorporate plyometrics (box jumps, depth jumps, bounds)', 'comInk': True, 'radarInk': True}"
+    },
+    {
+      "feature": "video_studio_real_upload_hj",
+      "status": "PASS",
+      "detail": "hj_demo=2.18 m, real={'label': 'Predicted Height', 'pred': '1.19 m', 'desc': 'Developing performance with 1 major strength and 3 key areas for improvement. Build fundamental strength and technique through consistent training. | Model: Optimized_StackingEnsemble (optimized_v2) | 5501.22 ms | Visibility: 90.0% (OOD_WARNING) [AI Estimate \u2014 Not Verified Ground Truth]', 'metricsCount': 6}"
+    },
+    {
+      "feature": "video_studio_invalid_video_error_banner",
+      "status": "PASS",
+      "detail": "{'vis': 'block', 'txt': 'Analysis Error: Unable to read uploaded video file. It may be corrupted, empty, or unsupported.'}"
+    },
+    {
+      "feature": "analytics_view_charts_and_real_data",
+      "status": "PASS",
+      "detail": "scoreInk=True, anglesInk=True, has_fake_dummy=False, rows=f73113e4\tQA Browser Runner\tHIGH JUMP\t--\t20.0\u00b0\t1.19 m\t49.4\tD\n88ffc0af\tQA Browser Runner\tLONG JUMP\t0.01 u/s\t20.0\u00b0\t7.01 m\t82.5\tB+"
+    },
+    {
+      "feature": "settings_save_action",
+      "status": "PASS",
+      "detail": "localStorage={\"cameraId\":\"\",\"resolution\":\"1280x720\",\"fps\":60,\"ppm\":155}"
+    },
+    {
+      "feature": "mobile_390_layout",
+      "status": "PASS",
+      "detail": "{'scrollW': 390, 'innerW': 390}"
+    }
+  ],
+  "console_errors": [
+    {
+      "type": "error",
+      "text": "Analysis endpoint error: Error: Unable to read uploaded video file. It may be corrupted, empty, or unsupported.\n    at HTMLButtonElement.ye (http://127.0.0.1:65240/assets/index-DewEqQBy.js:79:1077)"
+    }
+  ],
+  "exceptions": [],
+  "http_errors": [
+    {
+      "url": "http://127.0.0.1:65240/analyze",
+      "status": 400
+    }
+  ]
+}

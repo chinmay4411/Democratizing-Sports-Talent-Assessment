@@ -1,0 +1,1702 @@
+{
+  "phase2_environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "node": "v22.18.0",
+    "npm": "10.9.3",
+    "pip_check_returncode": 1,
+    "pip_check_output": "openxlab 0.1.3 has requirement packaging~=24.0, but you have packaging 26.0.\nopenxlab 0.1.3 has requirement requests~=2.28.2, but you have requests 2.31.0.\nopenxlab 0.1.3 has requirement rich~=13.4.2, but you have rich 15.0.0.\nopenxlab 0.1.3 has requirement setuptools~=60.2.0, but you have setuptools 82.0.1.\npyppeteer 2.0.0 has requirement urllib3<2.0.0,>=1.25.8, but you have urllib3 2.6.3.\npyppeteer 2.0.0 has requirement websockets<11.0,>=10.0, but you have websockets 16.1.1.\nWARNING: Ignoring invalid distribution ~ip (C:\\Users\\dchin\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages)\nWARNING: Ignoring invalid distribution ~oogle-pasta (C:\\Users\\dchin\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages)\nWARNING: Ignoring invalid distribution ~ip (C:\\Users\\dchin\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages)\nWARNING: Ignoring invalid distribution ~oogle-pasta (C:\\Users\\dchin\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages)",
+    "packages": {
+      "numpy": "1.24.3",
+      "pandas": "2.0.3",
+      "scikit-learn": "1.3.0",
+      "xgboost": "2.0.3",
+      "lightgbm": "NOT INSTALLED",
+      "catboost": "NOT INSTALLED",
+      "mediapipe": "0.10.9",
+      "opencv-python": "4.8.1.78",
+      "flask": "2.3.3",
+      "fastapi": "0.111.0",
+      "uvicorn": "0.29.0",
+      "pydantic": "2.13.5",
+      "sqlalchemy": "2.0.30",
+      "torch": "2.7.1+cu118",
+      "torchvision": "0.22.1+cu118",
+      "matplotlib": "3.8.2",
+      "seaborn": "0.13.0",
+      "scipy": "1.11.4",
+      "pillow": "10.1.0",
+      "pytest": "7.4.3",
+      "psutil": "7.2.2",
+      "python-jose": "3.5.0",
+      "bcrypt": "5.0.0",
+      "playwright": "NOT INSTALLED"
+    },
+    "model_files": [
+      "best_athlete_performance_net.pth",
+      "high_jump_ensemble.pkl",
+      "high_jump_ensemble_metrics.json",
+      "high_jump_optimized.pkl",
+      "high_jump_optimized_metrics.json",
+      "high_jump_optimized_scaler.pkl",
+      "high_jump_scaler.pkl",
+      "high_jump_xgboost.pkl",
+      "high_jump_xgboost_metrics.json",
+      "long_jump_ensemble.pkl",
+      "long_jump_ensemble_metrics.json",
+      "long_jump_optimized.pkl",
+      "long_jump_optimized_metrics.json",
+      "long_jump_optimized_scaler.pkl",
+      "long_jump_ridge_v3.pkl",
+      "long_jump_ridge_v3_metrics.json",
+      "long_jump_ridge_v3_scaler.pkl",
+      "long_jump_scaler.pkl",
+      "long_jump_xgboost.pkl",
+      "long_jump_xgboost_metrics.json",
+      "pose_landmarker_heavy.task"
+    ],
+    "directory_permissions": {
+      "uploads": "READ_WRITE_OK",
+      "output": "READ_WRITE_OK",
+      "models": "READ_WRITE_OK",
+      "data": "READ_WRITE_OK",
+      "reports": "READ_WRITE_OK"
+    },
+    "db_exists": true,
+    "env_example_exists": true
+  },
+  "phase3_datasets": {
+    "datasets": [
+      {
+        "name": "synthetic_long_jump",
+        "exists": true,
+        "size_bytes": 35249,
+        "rows": 250,
+        "cols": 8,
+        "columns": [
+          "takeoff_angle",
+          "horizontal_velocity",
+          "flight_time",
+          "knee_power_index",
+          "com_max_height",
+          "landing_stability",
+          "distance",
+          "athlete_category"
+        ],
+        "missing_values_total": 0,
+        "missing_by_col": {},
+        "duplicate_rows": 0,
+        "infinite_values": 0,
+        "outliers_beyond_3sd": {
+          "takeoff_angle": 0,
+          "horizontal_velocity": 0,
+          "flight_time": 0,
+          "knee_power_index": 0,
+          "com_max_height": 0,
+          "landing_stability": 1,
+          "distance": 0
+        },
+        "target_stats": {
+          "col": "distance",
+          "min": 5.819,
+          "max": 8.8,
+          "mean": 7.5062,
+          "std": 0.594,
+          "non_positive": 0
+        },
+        "class_distribution": {
+          "National": 117,
+          "Olympic/Elite": 83,
+          "College": 48,
+          "High School": 2
+        }
+      },
+      {
+        "name": "synthetic_high_jump",
+        "exists": true,
+        "size_bytes": 34988,
+        "rows": 250,
+        "cols": 8,
+        "columns": [
+          "takeoff_angle",
+          "vertical_velocity",
+          "com_peak_height",
+          "arch_angle",
+          "arm_swing_speed",
+          "curve_efficiency",
+          "height",
+          "athlete_category"
+        ],
+        "missing_values_total": 0,
+        "missing_by_col": {},
+        "duplicate_rows": 0,
+        "infinite_values": 0,
+        "outliers_beyond_3sd": {
+          "takeoff_angle": 0,
+          "vertical_velocity": 0,
+          "com_peak_height": 0,
+          "arch_angle": 0,
+          "arm_swing_speed": 0,
+          "curve_efficiency": 0,
+          "height": 0
+        },
+        "target_stats": {
+          "col": "height",
+          "min": 1.9304,
+          "max": 2.5,
+          "mean": 2.2136,
+          "std": 0.1222,
+          "non_positive": 0
+        },
+        "class_distribution": {
+          "National": 137,
+          "Olympic/Elite": 91,
+          "College": 22
+        }
+      },
+      {
+        "name": "jump_broadcast_harmonized",
+        "exists": true,
+        "size_bytes": 354045,
+        "rows": 1927,
+        "cols": 45,
+        "columns": [
+          "dataset",
+          "split",
+          "event_id",
+          "frame_num",
+          "athlete",
+          "slowmotion",
+          "head_x",
+          "head_y",
+          "head_vis",
+          "r_shoulder_x",
+          "r_shoulder_y",
+          "r_shoulder_vis",
+          "r_elbow_x",
+          "r_elbow_y",
+          "r_elbow_vis",
+          "r_hand_x",
+          "r_hand_y",
+          "r_hand_vis",
+          "l_shoulder_x",
+          "l_shoulder_y",
+          "l_shoulder_vis",
+          "l_elbow_x",
+          "l_elbow_y",
+          "l_elbow_vis",
+          "l_hand_x",
+          "l_hand_y",
+          "l_hand_vis",
+          "r_hip_x",
+          "r_hip_y",
+          "r_hip_vis",
+          "r_knee_x",
+          "r_knee_y",
+          "r_knee_vis",
+          "r_ankle_x",
+          "r_ankle_y",
+          "r_ankle_vis",
+          "l_hip_x",
+          "l_hip_y",
+          "l_hip_vis",
+          "l_knee_x",
+          "l_knee_y",
+          "l_knee_vis",
+          "l_ankle_x",
+          "l_ankle_y",
+          "l_ankle_vis"
+        ],
+        "missing_values_total": 0,
+        "missing_by_col": {},
+        "duplicate_rows": 0,
+        "infinite_values": 0,
+        "outliers_beyond_3sd": {
+          "event_id": 0,
+          "frame_num": 25,
+          "head_x": 6,
+          "head_y": 31,
+          "head_vis": 73,
+          "r_shoulder_x": 8,
+          "r_shoulder_y": 33,
+          "r_shoulder_vis": 5,
+          "r_elbow_x": 6,
+          "r_elbow_y": 17,
+          "r_elbow_vis": 105,
+          "r_hand_x": 0,
+          "r_hand_y": 4,
+          "r_hand_vis": 107,
+          "l_shoulder_x": 4,
+          "l_shoulder_y": 28,
+          "l_shoulder_vis": 3,
+          "l_elbow_x": 10,
+          "l_elbow_y": 9,
+          "l_elbow_vis": 9,
+          "l_hand_x": 0,
+          "l_hand_y": 3,
+          "l_hand_vis": 43,
+          "r_hip_x": 4,
+          "r_hip_y": 19,
+          "r_hip_vis": 4,
+          "r_knee_x": 5,
+          "r_knee_y": 8,
+          "r_knee_vis": 108,
+          "r_ankle_x": 0,
+          "r_ankle_y": 18,
+          "r_ankle_vis": 134,
+          "l_hip_x": 4,
+          "l_hip_y": 20,
+          "l_hip_vis": 0,
+          "l_knee_x": 4,
+          "l_knee_y": 10,
+          "l_knee_vis": 4,
+          "l_ankle_x": 0,
+          "l_ankle_y": 22,
+          "l_ankle_vis": 10
+        },
+        "athlete_split_audit": {
+          "train_athletes": 146,
+          "val_athletes": 8,
+          "overlap": 0
+        },
+        "frame_tuple_overlap": 0
+      },
+      {
+        "name": "youtube_skijump_body_harmonized",
+        "exists": true,
+        "size_bytes": 426702,
+        "rows": 2307,
+        "cols": 45,
+        "columns": [
+          "dataset",
+          "split",
+          "event_id",
+          "frame_num",
+          "athlete",
+          "slowmotion",
+          "head_x",
+          "head_y",
+          "head_vis",
+          "r_shoulder_x",
+          "r_shoulder_y",
+          "r_shoulder_vis",
+          "r_elbow_x",
+          "r_elbow_y",
+          "r_elbow_vis",
+          "r_hand_x",
+          "r_hand_y",
+          "r_hand_vis",
+          "l_shoulder_x",
+          "l_shoulder_y",
+          "l_shoulder_vis",
+          "l_elbow_x",
+          "l_elbow_y",
+          "l_elbow_vis",
+          "l_hand_x",
+          "l_hand_y",
+          "l_hand_vis",
+          "r_hip_x",
+          "r_hip_y",
+          "r_hip_vis",
+          "r_knee_x",
+          "r_knee_y",
+          "r_knee_vis",
+          "r_ankle_x",
+          "r_ankle_y",
+          "r_ankle_vis",
+          "l_hip_x",
+          "l_hip_y",
+          "l_hip_vis",
+          "l_knee_x",
+          "l_knee_y",
+          "l_knee_vis",
+          "l_ankle_x",
+          "l_ankle_y",
+          "l_ankle_vis"
+        ],
+        "missing_values_total": 0,
+        "missing_by_col": {},
+        "duplicate_rows": 0,
+        "infinite_values": 0,
+        "outliers_beyond_3sd": {
+          "event_id": 0,
+          "frame_num": 58,
+          "head_x": 4,
+          "head_y": 21,
+          "head_vis": 36,
+          "r_shoulder_x": 5,
+          "r_shoulder_y": 22,
+          "r_shoulder_vis": 1,
+          "r_elbow_x": 2,
+          "r_elbow_y": 23,
+          "r_elbow_vis": 2,
+          "r_hand_x": 1,
+          "r_hand_y": 19,
+          "r_hand_vis": 2,
+          "l_shoulder_x": 4,
+          "l_shoulder_y": 21,
+          "l_shoulder_vis": 1,
+          "l_elbow_x": 3,
+          "l_elbow_y": 20,
+          "l_elbow_vis": 1,
+          "l_hand_x": 6,
+          "l_hand_y": 17,
+          "l_hand_vis": 3,
+          "r_hip_x": 3,
+          "r_hip_y": 19,
+          "r_hip_vis": 1,
+          "r_knee_x": 1,
+          "r_knee_y": 13,
+          "r_knee_vis": 1,
+          "r_ankle_x": 1,
+          "r_ankle_y": 1,
+          "r_ankle_vis": 2,
+          "l_hip_x": 4,
+          "l_hip_y": 19,
+          "l_hip_vis": 1,
+          "l_knee_x": 2,
+          "l_knee_y": 10,
+          "l_knee_vis": 1,
+          "l_ankle_x": 0,
+          "l_ankle_y": 0,
+          "l_ankle_vis": 1
+        },
+        "athlete_split_audit": {
+          "train_athletes": 110,
+          "val_athletes": 7,
+          "overlap": 0
+        },
+        "frame_tuple_overlap": 0
+      },
+      {
+        "name": "youtube_skijump_equipment",
+        "exists": true,
+        "size_bytes": 218692,
+        "rows": 2307,
+        "cols": 17,
+        "columns": [
+          "dataset",
+          "split",
+          "event_id",
+          "frame_num",
+          "athlete",
+          "rsti_x",
+          "rsti_y",
+          "rsti_vis",
+          "rsta_x",
+          "rsta_y",
+          "rsta_vis",
+          "lsti_x",
+          "lsti_y",
+          "lsti_vis",
+          "lsta_x",
+          "lsta_y",
+          "lsta_vis"
+        ],
+        "missing_values_total": 0,
+        "missing_by_col": {},
+        "duplicate_rows": 0,
+        "infinite_values": 0,
+        "outliers_beyond_3sd": {
+          "event_id": 0,
+          "frame_num": 58,
+          "rsti_x": 5,
+          "rsti_y": 16,
+          "rsti_vis": 48,
+          "rsta_x": 0,
+          "rsta_y": 0,
+          "rsta_vis": 78,
+          "lsti_x": 3,
+          "lsti_y": 7,
+          "lsti_vis": 55,
+          "lsta_x": 0,
+          "lsta_y": 0,
+          "lsta_vis": 82
+        },
+        "athlete_split_audit": {
+          "train_athletes": 110,
+          "val_athletes": 7,
+          "overlap": 0
+        },
+        "frame_tuple_overlap": 0
+      },
+      {
+        "name": "real_world_manifest_template",
+        "exists": true,
+        "size_bytes": 190,
+        "rows": 0,
+        "cols": 14,
+        "columns": [
+          "video_path",
+          "athlete_id",
+          "trial_id",
+          "sport",
+          "ground_truth_value",
+          "athlete_height_m",
+          "camera_fps",
+          "consent_verified",
+          "takeoff_position_m",
+          "landing_position_m",
+          "bar_cleared",
+          "camera_angle",
+          "lighting_condition",
+          "notes"
+        ],
+        "missing_values_total": 0,
+        "missing_by_col": {},
+        "duplicate_rows": 0,
+        "infinite_values": 0,
+        "outliers_beyond_3sd": {}
+      }
+    ],
+    "real_world_long_jump_csv_exists": false,
+    "real_world_high_jump_csv_exists": false,
+    "db_table_counts": {
+      "users": 20,
+      "model_versions": 0,
+      "athlete_profiles": 18,
+      "assessments": 6,
+      "biomechanical_metrics": 6,
+      "assessment_reports": 6,
+      "training_sessions": 7,
+      "model_evaluations": 4,
+      "sqlite_sequence": 1,
+      "model_evaluations_verified_gt": 0
+    },
+    "uploads_audit": {
+      "total_webm": 20,
+      "empty_stubs_25B": 7,
+      "non_empty_recordings": 13,
+      "labeled_ground_truth": 0
+    },
+    "unit_compatibility_finding": "Synthetic CSVs use calibrated physical units for distance/height (meters) and horizontal_velocity (m/s ~5.5-11.5), whereas video BiomechanicalFeatureExtractor computes uncalibrated normalized screen coordinates/sec (~0.01-0.5) and height (1-min_y in [0,1]) unless anthropometric scaling is applied."
+  },
+  "phase4_and_5_models": {
+    "sklearn_models": [
+      {
+        "filename": "high_jump_ensemble.pkl",
+        "sport": "high_jump",
+        "size_bytes": 5097333,
+        "load_status": "PASS",
+        "n_features": 16,
+        "determinism_max_diff": 0.0,
+        "nan_input_behavior": "RAISED_ValueError",
+        "meta_model_type": "Stacking",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.0509,
+          "RMSE_m": 0.0669,
+          "MedAE_m": 0.0334,
+          "R2": 0.7231,
+          "error_distribution": {
+            "min_err": -0.174,
+            "p25_abs_err": 0.0186,
+            "p50_abs_err": 0.0334,
+            "p75_abs_err": 0.0842,
+            "p90_abs_err": 0.1081,
+            "max_abs_err": 0.174,
+            "mean_bias": -0.0046
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 2.49,
+              "predicted_m": 2.456,
+              "abs_error_m": 0.034
+            },
+            {
+              "idx": 1,
+              "actual_m": 2.137,
+              "predicted_m": 2.147,
+              "abs_error_m": 0.01
+            },
+            {
+              "idx": 2,
+              "actual_m": 2.114,
+              "predicted_m": 2.187,
+              "abs_error_m": 0.074
+            },
+            {
+              "idx": 3,
+              "actual_m": 2.188,
+              "predicted_m": 2.205,
+              "abs_error_m": 0.017
+            },
+            {
+              "idx": 4,
+              "actual_m": 2.213,
+              "predicted_m": 2.304,
+              "abs_error_m": 0.091
+            },
+            {
+              "idx": 5,
+              "actual_m": 2.159,
+              "predicted_m": 2.164,
+              "abs_error_m": 0.005
+            },
+            {
+              "idx": 6,
+              "actual_m": 2.145,
+              "predicted_m": 2.254,
+              "abs_error_m": 0.108
+            },
+            {
+              "idx": 7,
+              "actual_m": 2.295,
+              "predicted_m": 2.282,
+              "abs_error_m": 0.013
+            },
+            {
+              "idx": 8,
+              "actual_m": 2.326,
+              "predicted_m": 2.239,
+              "abs_error_m": 0.088
+            },
+            {
+              "idx": 9,
+              "actual_m": 2.482,
+              "predicted_m": 2.386,
+              "abs_error_m": 0.096
+            }
+          ]
+        }
+      },
+      {
+        "filename": "high_jump_optimized.pkl",
+        "sport": "high_jump",
+        "size_bytes": 6408532,
+        "load_status": "PASS",
+        "n_features": 16,
+        "determinism_max_diff": 0.0,
+        "nan_input_behavior": "RAISED_ValueError",
+        "meta_model_type": "Optimized_StackingEnsemble",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.0508,
+          "RMSE_m": 0.068,
+          "MedAE_m": 0.0283,
+          "R2": 0.7141,
+          "error_distribution": {
+            "min_err": -0.1801,
+            "p25_abs_err": 0.0166,
+            "p50_abs_err": 0.0283,
+            "p75_abs_err": 0.0878,
+            "p90_abs_err": 0.113,
+            "max_abs_err": 0.1801,
+            "mean_bias": -0.0029
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 2.49,
+              "predicted_m": 2.47,
+              "abs_error_m": 0.02
+            },
+            {
+              "idx": 1,
+              "actual_m": 2.137,
+              "predicted_m": 2.148,
+              "abs_error_m": 0.011
+            },
+            {
+              "idx": 2,
+              "actual_m": 2.114,
+              "predicted_m": 2.203,
+              "abs_error_m": 0.089
+            },
+            {
+              "idx": 3,
+              "actual_m": 2.188,
+              "predicted_m": 2.207,
+              "abs_error_m": 0.019
+            },
+            {
+              "idx": 4,
+              "actual_m": 2.213,
+              "predicted_m": 2.309,
+              "abs_error_m": 0.096
+            },
+            {
+              "idx": 5,
+              "actual_m": 2.159,
+              "predicted_m": 2.168,
+              "abs_error_m": 0.009
+            },
+            {
+              "idx": 6,
+              "actual_m": 2.145,
+              "predicted_m": 2.266,
+              "abs_error_m": 0.12
+            },
+            {
+              "idx": 7,
+              "actual_m": 2.295,
+              "predicted_m": 2.286,
+              "abs_error_m": 0.01
+            },
+            {
+              "idx": 8,
+              "actual_m": 2.326,
+              "predicted_m": 2.243,
+              "abs_error_m": 0.083
+            },
+            {
+              "idx": 9,
+              "actual_m": 2.482,
+              "predicted_m": 2.372,
+              "abs_error_m": 0.11
+            }
+          ]
+        }
+      },
+      {
+        "filename": "high_jump_xgboost.pkl",
+        "sport": "high_jump",
+        "size_bytes": 214566,
+        "load_status": "PASS",
+        "n_features": 6,
+        "determinism_max_diff": 0.0,
+        "saved_metrics_file": "high_jump_xgboost_metrics.json",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.0631,
+          "RMSE_m": 0.0798,
+          "MedAE_m": 0.0518,
+          "R2": 0.6064,
+          "error_distribution": {
+            "min_err": -0.1813,
+            "p25_abs_err": 0.0186,
+            "p50_abs_err": 0.0518,
+            "p75_abs_err": 0.0972,
+            "p90_abs_err": 0.1356,
+            "max_abs_err": 0.1813,
+            "mean_bias": -0.0081
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 2.49,
+              "predicted_m": 2.376,
+              "abs_error_m": 0.114
+            },
+            {
+              "idx": 1,
+              "actual_m": 2.137,
+              "predicted_m": 2.14,
+              "abs_error_m": 0.004
+            },
+            {
+              "idx": 2,
+              "actual_m": 2.114,
+              "predicted_m": 2.197,
+              "abs_error_m": 0.083
+            },
+            {
+              "idx": 3,
+              "actual_m": 2.188,
+              "predicted_m": 2.167,
+              "abs_error_m": 0.02
+            },
+            {
+              "idx": 4,
+              "actual_m": 2.213,
+              "predicted_m": 2.308,
+              "abs_error_m": 0.095
+            },
+            {
+              "idx": 5,
+              "actual_m": 2.159,
+              "predicted_m": 2.175,
+              "abs_error_m": 0.016
+            },
+            {
+              "idx": 6,
+              "actual_m": 2.145,
+              "predicted_m": 2.32,
+              "abs_error_m": 0.175
+            },
+            {
+              "idx": 7,
+              "actual_m": 2.295,
+              "predicted_m": 2.27,
+              "abs_error_m": 0.025
+            },
+            {
+              "idx": 8,
+              "actual_m": 2.326,
+              "predicted_m": 2.222,
+              "abs_error_m": 0.104
+            },
+            {
+              "idx": 9,
+              "actual_m": 2.482,
+              "predicted_m": 2.383,
+              "abs_error_m": 0.098
+            }
+          ]
+        }
+      },
+      {
+        "filename": "long_jump_ensemble.pkl",
+        "sport": "long_jump",
+        "size_bytes": 5253086,
+        "load_status": "PASS",
+        "n_features": 16,
+        "determinism_max_diff": 0.0,
+        "nan_input_behavior": "RAISED_ValueError",
+        "meta_model_type": "Stacking",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.1584,
+          "RMSE_m": 0.2108,
+          "MedAE_m": 0.1186,
+          "R2": 0.9048,
+          "error_distribution": {
+            "min_err": -0.4429,
+            "p25_abs_err": 0.0578,
+            "p50_abs_err": 0.1186,
+            "p75_abs_err": 0.2442,
+            "p90_abs_err": 0.3784,
+            "max_abs_err": 0.4969,
+            "mean_bias": 0.0261
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 6.47,
+              "predicted_m": 6.579,
+              "abs_error_m": 0.108
+            },
+            {
+              "idx": 1,
+              "actual_m": 7.933,
+              "predicted_m": 7.917,
+              "abs_error_m": 0.016
+            },
+            {
+              "idx": 2,
+              "actual_m": 5.844,
+              "predicted_m": 6.161,
+              "abs_error_m": 0.318
+            },
+            {
+              "idx": 3,
+              "actual_m": 7.762,
+              "predicted_m": 7.503,
+              "abs_error_m": 0.259
+            },
+            {
+              "idx": 4,
+              "actual_m": 7.714,
+              "predicted_m": 7.787,
+              "abs_error_m": 0.073
+            },
+            {
+              "idx": 5,
+              "actual_m": 6.644,
+              "predicted_m": 6.671,
+              "abs_error_m": 0.027
+            },
+            {
+              "idx": 6,
+              "actual_m": 6.926,
+              "predicted_m": 6.751,
+              "abs_error_m": 0.176
+            },
+            {
+              "idx": 7,
+              "actual_m": 7.88,
+              "predicted_m": 7.742,
+              "abs_error_m": 0.138
+            },
+            {
+              "idx": 8,
+              "actual_m": 7.282,
+              "predicted_m": 7.386,
+              "abs_error_m": 0.105
+            },
+            {
+              "idx": 9,
+              "actual_m": 7.523,
+              "predicted_m": 7.544,
+              "abs_error_m": 0.021
+            }
+          ]
+        }
+      },
+      {
+        "filename": "long_jump_optimized.pkl",
+        "sport": "long_jump",
+        "size_bytes": 2259181,
+        "load_status": "PASS",
+        "n_features": 16,
+        "determinism_max_diff": 8.881784197001252e-16,
+        "nan_input_behavior": "RAISED_ValueError",
+        "meta_model_type": "Optimized_StackingEnsemble",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.1961,
+          "RMSE_m": 0.2617,
+          "MedAE_m": 0.1431,
+          "R2": 0.8532,
+          "error_distribution": {
+            "min_err": -0.4682,
+            "p25_abs_err": 0.0539,
+            "p50_abs_err": 0.1431,
+            "p75_abs_err": 0.3052,
+            "p90_abs_err": 0.4539,
+            "max_abs_err": 0.663,
+            "mean_bias": 0.0371
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 6.47,
+              "predicted_m": 6.674,
+              "abs_error_m": 0.203
+            },
+            {
+              "idx": 1,
+              "actual_m": 7.933,
+              "predicted_m": 7.88,
+              "abs_error_m": 0.053
+            },
+            {
+              "idx": 2,
+              "actual_m": 5.844,
+              "predicted_m": 6.297,
+              "abs_error_m": 0.454
+            },
+            {
+              "idx": 3,
+              "actual_m": 7.762,
+              "predicted_m": 7.451,
+              "abs_error_m": 0.311
+            },
+            {
+              "idx": 4,
+              "actual_m": 7.714,
+              "predicted_m": 7.797,
+              "abs_error_m": 0.084
+            },
+            {
+              "idx": 5,
+              "actual_m": 6.644,
+              "predicted_m": 6.678,
+              "abs_error_m": 0.034
+            },
+            {
+              "idx": 6,
+              "actual_m": 6.926,
+              "predicted_m": 6.737,
+              "abs_error_m": 0.19
+            },
+            {
+              "idx": 7,
+              "actual_m": 7.88,
+              "predicted_m": 7.725,
+              "abs_error_m": 0.155
+            },
+            {
+              "idx": 8,
+              "actual_m": 7.282,
+              "predicted_m": 7.376,
+              "abs_error_m": 0.094
+            },
+            {
+              "idx": 9,
+              "actual_m": 7.523,
+              "predicted_m": 7.567,
+              "abs_error_m": 0.044
+            }
+          ]
+        }
+      },
+      {
+        "filename": "long_jump_ridge_v3.pkl",
+        "sport": "long_jump",
+        "size_bytes": 546,
+        "load_status": "PASS",
+        "n_features": 16,
+        "determinism_max_diff": 0.0,
+        "nan_input_behavior": "RAISED_ValueError",
+        "meta_model_type": "Ridge_v3",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.1933,
+          "RMSE_m": 0.2623,
+          "MedAE_m": 0.1456,
+          "R2": 0.8526,
+          "error_distribution": {
+            "min_err": -0.4605,
+            "p25_abs_err": 0.0482,
+            "p50_abs_err": 0.1456,
+            "p75_abs_err": 0.2809,
+            "p90_abs_err": 0.4444,
+            "max_abs_err": 0.6807,
+            "mean_bias": 0.0451
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 6.47,
+              "predicted_m": 6.667,
+              "abs_error_m": 0.197
+            },
+            {
+              "idx": 1,
+              "actual_m": 7.933,
+              "predicted_m": 7.87,
+              "abs_error_m": 0.063
+            },
+            {
+              "idx": 2,
+              "actual_m": 5.844,
+              "predicted_m": 6.332,
+              "abs_error_m": 0.489
+            },
+            {
+              "idx": 3,
+              "actual_m": 7.762,
+              "predicted_m": 7.461,
+              "abs_error_m": 0.301
+            },
+            {
+              "idx": 4,
+              "actual_m": 7.714,
+              "predicted_m": 7.809,
+              "abs_error_m": 0.095
+            },
+            {
+              "idx": 5,
+              "actual_m": 6.644,
+              "predicted_m": 6.683,
+              "abs_error_m": 0.039
+            },
+            {
+              "idx": 6,
+              "actual_m": 6.926,
+              "predicted_m": 6.769,
+              "abs_error_m": 0.157
+            },
+            {
+              "idx": 7,
+              "actual_m": 7.88,
+              "predicted_m": 7.694,
+              "abs_error_m": 0.186
+            },
+            {
+              "idx": 8,
+              "actual_m": 7.282,
+              "predicted_m": 7.389,
+              "abs_error_m": 0.108
+            },
+            {
+              "idx": 9,
+              "actual_m": 7.523,
+              "predicted_m": 7.579,
+              "abs_error_m": 0.056
+            }
+          ]
+        }
+      },
+      {
+        "filename": "long_jump_xgboost.pkl",
+        "sport": "long_jump",
+        "size_bytes": 224220,
+        "load_status": "PASS",
+        "n_features": 6,
+        "determinism_max_diff": 0.0,
+        "saved_metrics_file": "long_jump_xgboost_metrics.json",
+        "test_eval_on_canonical_15pct": {
+          "n_test": 38,
+          "MAE_m": 0.3831,
+          "RMSE_m": 0.4518,
+          "MedAE_m": 0.3703,
+          "R2": 0.5626,
+          "error_distribution": {
+            "min_err": -1.1327,
+            "p25_abs_err": 0.2153,
+            "p50_abs_err": 0.3703,
+            "p75_abs_err": 0.4763,
+            "p90_abs_err": 0.6753,
+            "max_abs_err": 1.1327,
+            "mean_bias": -0.2942
+          },
+          "actual_vs_predicted_sample": [
+            {
+              "idx": 0,
+              "actual_m": 6.47,
+              "predicted_m": 6.503,
+              "abs_error_m": 0.033
+            },
+            {
+              "idx": 1,
+              "actual_m": 7.933,
+              "predicted_m": 7.569,
+              "abs_error_m": 0.364
+            },
+            {
+              "idx": 2,
+              "actual_m": 5.844,
+              "predicted_m": 6.325,
+              "abs_error_m": 0.481
+            },
+            {
+              "idx": 3,
+              "actual_m": 7.762,
+              "predicted_m": 7.012,
+              "abs_error_m": 0.75
+            },
+            {
+              "idx": 4,
+              "actual_m": 7.714,
+              "predicted_m": 7.448,
+              "abs_error_m": 0.265
+            },
+            {
+              "idx": 5,
+              "actual_m": 6.644,
+              "predicted_m": 6.467,
+              "abs_error_m": 0.177
+            },
+            {
+              "idx": 6,
+              "actual_m": 6.926,
+              "predicted_m": 6.578,
+              "abs_error_m": 0.348
+            },
+            {
+              "idx": 7,
+              "actual_m": 7.88,
+              "predicted_m": 7.419,
+              "abs_error_m": 0.461
+            },
+            {
+              "idx": 8,
+              "actual_m": 7.282,
+              "predicted_m": 7.086,
+              "abs_error_m": 0.195
+            },
+            {
+              "idx": 9,
+              "actual_m": 7.523,
+              "predicted_m": 7.187,
+              "abs_error_m": 0.337
+            }
+          ]
+        }
+      }
+    ],
+    "pytorch_apnet": {
+      "checkpoint": "C:\\code\\sports-biomechanics-ai\\models\\best_athlete_performance_net.pth",
+      "checkpoint_exists": true,
+      "parameter_count": 451044,
+      "fastapi_health": {
+        "status": "ok",
+        "device": "cuda",
+        "model_parameters": 451044
+      },
+      "standalone_prediction": {
+        "distance": 0.754,
+        "speed": 0.262,
+        "angle": 0.234,
+        "score": 0.727
+      },
+      "fastapi_prediction": {
+        "distance": 0.754,
+        "speed": 0.262,
+        "angle": 0.234,
+        "score": 0.727,
+        "performance_score": 4.09,
+        "rank": null,
+        "growth_potential": null,
+        "growth_potential_index": null,
+        "components": {
+          "distance_score": 8.38,
+          "speed_score": 2.28,
+          "angle_score": 0.0,
+          "acceleration_score": 0.56
+        }
+      },
+      "max_parity_diff": 0.0,
+      "parity_diffs": {
+        "distance": 0.0,
+        "speed": 0.0,
+        "angle": 0.0,
+        "score": 0.0
+      },
+      "real_world_accuracy_status": "NOT TESTED (INSUFFICIENT_REAL_WORLD_DATA: 0 labeled real distance/height trials)"
+    },
+    "test_split_evaluations": [
+      {
+        "model": "high_jump_ensemble.pkl",
+        "sport": "high_jump",
+        "dataset": "synthetic_high_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.0509,
+        "RMSE_m": 0.0669,
+        "MedAE_m": 0.0334,
+        "R2": 0.7231,
+        "error_distribution": {
+          "min_err": -0.174,
+          "p25_abs_err": 0.0186,
+          "p50_abs_err": 0.0334,
+          "p75_abs_err": 0.0842,
+          "p90_abs_err": 0.1081,
+          "max_abs_err": 0.174,
+          "mean_bias": -0.0046
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 2.49,
+            "predicted_m": 2.456,
+            "abs_error_m": 0.034
+          },
+          {
+            "idx": 1,
+            "actual_m": 2.137,
+            "predicted_m": 2.147,
+            "abs_error_m": 0.01
+          },
+          {
+            "idx": 2,
+            "actual_m": 2.114,
+            "predicted_m": 2.187,
+            "abs_error_m": 0.074
+          },
+          {
+            "idx": 3,
+            "actual_m": 2.188,
+            "predicted_m": 2.205,
+            "abs_error_m": 0.017
+          },
+          {
+            "idx": 4,
+            "actual_m": 2.213,
+            "predicted_m": 2.304,
+            "abs_error_m": 0.091
+          },
+          {
+            "idx": 5,
+            "actual_m": 2.159,
+            "predicted_m": 2.164,
+            "abs_error_m": 0.005
+          },
+          {
+            "idx": 6,
+            "actual_m": 2.145,
+            "predicted_m": 2.254,
+            "abs_error_m": 0.108
+          },
+          {
+            "idx": 7,
+            "actual_m": 2.295,
+            "predicted_m": 2.282,
+            "abs_error_m": 0.013
+          },
+          {
+            "idx": 8,
+            "actual_m": 2.326,
+            "predicted_m": 2.239,
+            "abs_error_m": 0.088
+          },
+          {
+            "idx": 9,
+            "actual_m": 2.482,
+            "predicted_m": 2.386,
+            "abs_error_m": 0.096
+          }
+        ]
+      },
+      {
+        "model": "high_jump_optimized.pkl",
+        "sport": "high_jump",
+        "dataset": "synthetic_high_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.0508,
+        "RMSE_m": 0.068,
+        "MedAE_m": 0.0283,
+        "R2": 0.7141,
+        "error_distribution": {
+          "min_err": -0.1801,
+          "p25_abs_err": 0.0166,
+          "p50_abs_err": 0.0283,
+          "p75_abs_err": 0.0878,
+          "p90_abs_err": 0.113,
+          "max_abs_err": 0.1801,
+          "mean_bias": -0.0029
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 2.49,
+            "predicted_m": 2.47,
+            "abs_error_m": 0.02
+          },
+          {
+            "idx": 1,
+            "actual_m": 2.137,
+            "predicted_m": 2.148,
+            "abs_error_m": 0.011
+          },
+          {
+            "idx": 2,
+            "actual_m": 2.114,
+            "predicted_m": 2.203,
+            "abs_error_m": 0.089
+          },
+          {
+            "idx": 3,
+            "actual_m": 2.188,
+            "predicted_m": 2.207,
+            "abs_error_m": 0.019
+          },
+          {
+            "idx": 4,
+            "actual_m": 2.213,
+            "predicted_m": 2.309,
+            "abs_error_m": 0.096
+          },
+          {
+            "idx": 5,
+            "actual_m": 2.159,
+            "predicted_m": 2.168,
+            "abs_error_m": 0.009
+          },
+          {
+            "idx": 6,
+            "actual_m": 2.145,
+            "predicted_m": 2.266,
+            "abs_error_m": 0.12
+          },
+          {
+            "idx": 7,
+            "actual_m": 2.295,
+            "predicted_m": 2.286,
+            "abs_error_m": 0.01
+          },
+          {
+            "idx": 8,
+            "actual_m": 2.326,
+            "predicted_m": 2.243,
+            "abs_error_m": 0.083
+          },
+          {
+            "idx": 9,
+            "actual_m": 2.482,
+            "predicted_m": 2.372,
+            "abs_error_m": 0.11
+          }
+        ]
+      },
+      {
+        "model": "high_jump_xgboost.pkl",
+        "sport": "high_jump",
+        "dataset": "synthetic_high_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.0631,
+        "RMSE_m": 0.0798,
+        "MedAE_m": 0.0518,
+        "R2": 0.6064,
+        "error_distribution": {
+          "min_err": -0.1813,
+          "p25_abs_err": 0.0186,
+          "p50_abs_err": 0.0518,
+          "p75_abs_err": 0.0972,
+          "p90_abs_err": 0.1356,
+          "max_abs_err": 0.1813,
+          "mean_bias": -0.0081
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 2.49,
+            "predicted_m": 2.376,
+            "abs_error_m": 0.114
+          },
+          {
+            "idx": 1,
+            "actual_m": 2.137,
+            "predicted_m": 2.14,
+            "abs_error_m": 0.004
+          },
+          {
+            "idx": 2,
+            "actual_m": 2.114,
+            "predicted_m": 2.197,
+            "abs_error_m": 0.083
+          },
+          {
+            "idx": 3,
+            "actual_m": 2.188,
+            "predicted_m": 2.167,
+            "abs_error_m": 0.02
+          },
+          {
+            "idx": 4,
+            "actual_m": 2.213,
+            "predicted_m": 2.308,
+            "abs_error_m": 0.095
+          },
+          {
+            "idx": 5,
+            "actual_m": 2.159,
+            "predicted_m": 2.175,
+            "abs_error_m": 0.016
+          },
+          {
+            "idx": 6,
+            "actual_m": 2.145,
+            "predicted_m": 2.32,
+            "abs_error_m": 0.175
+          },
+          {
+            "idx": 7,
+            "actual_m": 2.295,
+            "predicted_m": 2.27,
+            "abs_error_m": 0.025
+          },
+          {
+            "idx": 8,
+            "actual_m": 2.326,
+            "predicted_m": 2.222,
+            "abs_error_m": 0.104
+          },
+          {
+            "idx": 9,
+            "actual_m": 2.482,
+            "predicted_m": 2.383,
+            "abs_error_m": 0.098
+          }
+        ]
+      },
+      {
+        "model": "long_jump_ensemble.pkl",
+        "sport": "long_jump",
+        "dataset": "synthetic_long_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.1584,
+        "RMSE_m": 0.2108,
+        "MedAE_m": 0.1186,
+        "R2": 0.9048,
+        "error_distribution": {
+          "min_err": -0.4429,
+          "p25_abs_err": 0.0578,
+          "p50_abs_err": 0.1186,
+          "p75_abs_err": 0.2442,
+          "p90_abs_err": 0.3784,
+          "max_abs_err": 0.4969,
+          "mean_bias": 0.0261
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 6.47,
+            "predicted_m": 6.579,
+            "abs_error_m": 0.108
+          },
+          {
+            "idx": 1,
+            "actual_m": 7.933,
+            "predicted_m": 7.917,
+            "abs_error_m": 0.016
+          },
+          {
+            "idx": 2,
+            "actual_m": 5.844,
+            "predicted_m": 6.161,
+            "abs_error_m": 0.318
+          },
+          {
+            "idx": 3,
+            "actual_m": 7.762,
+            "predicted_m": 7.503,
+            "abs_error_m": 0.259
+          },
+          {
+            "idx": 4,
+            "actual_m": 7.714,
+            "predicted_m": 7.787,
+            "abs_error_m": 0.073
+          },
+          {
+            "idx": 5,
+            "actual_m": 6.644,
+            "predicted_m": 6.671,
+            "abs_error_m": 0.027
+          },
+          {
+            "idx": 6,
+            "actual_m": 6.926,
+            "predicted_m": 6.751,
+            "abs_error_m": 0.176
+          },
+          {
+            "idx": 7,
+            "actual_m": 7.88,
+            "predicted_m": 7.742,
+            "abs_error_m": 0.138
+          },
+          {
+            "idx": 8,
+            "actual_m": 7.282,
+            "predicted_m": 7.386,
+            "abs_error_m": 0.105
+          },
+          {
+            "idx": 9,
+            "actual_m": 7.523,
+            "predicted_m": 7.544,
+            "abs_error_m": 0.021
+          }
+        ]
+      },
+      {
+        "model": "long_jump_optimized.pkl",
+        "sport": "long_jump",
+        "dataset": "synthetic_long_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.1961,
+        "RMSE_m": 0.2617,
+        "MedAE_m": 0.1431,
+        "R2": 0.8532,
+        "error_distribution": {
+          "min_err": -0.4682,
+          "p25_abs_err": 0.0539,
+          "p50_abs_err": 0.1431,
+          "p75_abs_err": 0.3052,
+          "p90_abs_err": 0.4539,
+          "max_abs_err": 0.663,
+          "mean_bias": 0.0371
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 6.47,
+            "predicted_m": 6.674,
+            "abs_error_m": 0.203
+          },
+          {
+            "idx": 1,
+            "actual_m": 7.933,
+            "predicted_m": 7.88,
+            "abs_error_m": 0.053
+          },
+          {
+            "idx": 2,
+            "actual_m": 5.844,
+            "predicted_m": 6.297,
+            "abs_error_m": 0.454
+          },
+          {
+            "idx": 3,
+            "actual_m": 7.762,
+            "predicted_m": 7.451,
+            "abs_error_m": 0.311
+          },
+          {
+            "idx": 4,
+            "actual_m": 7.714,
+            "predicted_m": 7.797,
+            "abs_error_m": 0.084
+          },
+          {
+            "idx": 5,
+            "actual_m": 6.644,
+            "predicted_m": 6.678,
+            "abs_error_m": 0.034
+          },
+          {
+            "idx": 6,
+            "actual_m": 6.926,
+            "predicted_m": 6.737,
+            "abs_error_m": 0.19
+          },
+          {
+            "idx": 7,
+            "actual_m": 7.88,
+            "predicted_m": 7.725,
+            "abs_error_m": 0.155
+          },
+          {
+            "idx": 8,
+            "actual_m": 7.282,
+            "predicted_m": 7.376,
+            "abs_error_m": 0.094
+          },
+          {
+            "idx": 9,
+            "actual_m": 7.523,
+            "predicted_m": 7.567,
+            "abs_error_m": 0.044
+          }
+        ]
+      },
+      {
+        "model": "long_jump_ridge_v3.pkl",
+        "sport": "long_jump",
+        "dataset": "synthetic_long_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.1933,
+        "RMSE_m": 0.2623,
+        "MedAE_m": 0.1456,
+        "R2": 0.8526,
+        "error_distribution": {
+          "min_err": -0.4605,
+          "p25_abs_err": 0.0482,
+          "p50_abs_err": 0.1456,
+          "p75_abs_err": 0.2809,
+          "p90_abs_err": 0.4444,
+          "max_abs_err": 0.6807,
+          "mean_bias": 0.0451
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 6.47,
+            "predicted_m": 6.667,
+            "abs_error_m": 0.197
+          },
+          {
+            "idx": 1,
+            "actual_m": 7.933,
+            "predicted_m": 7.87,
+            "abs_error_m": 0.063
+          },
+          {
+            "idx": 2,
+            "actual_m": 5.844,
+            "predicted_m": 6.332,
+            "abs_error_m": 0.489
+          },
+          {
+            "idx": 3,
+            "actual_m": 7.762,
+            "predicted_m": 7.461,
+            "abs_error_m": 0.301
+          },
+          {
+            "idx": 4,
+            "actual_m": 7.714,
+            "predicted_m": 7.809,
+            "abs_error_m": 0.095
+          },
+          {
+            "idx": 5,
+            "actual_m": 6.644,
+            "predicted_m": 6.683,
+            "abs_error_m": 0.039
+          },
+          {
+            "idx": 6,
+            "actual_m": 6.926,
+            "predicted_m": 6.769,
+            "abs_error_m": 0.157
+          },
+          {
+            "idx": 7,
+            "actual_m": 7.88,
+            "predicted_m": 7.694,
+            "abs_error_m": 0.186
+          },
+          {
+            "idx": 8,
+            "actual_m": 7.282,
+            "predicted_m": 7.389,
+            "abs_error_m": 0.108
+          },
+          {
+            "idx": 9,
+            "actual_m": 7.523,
+            "predicted_m": 7.579,
+            "abs_error_m": 0.056
+          }
+        ]
+      },
+      {
+        "model": "long_jump_xgboost.pkl",
+        "sport": "long_jump",
+        "dataset": "synthetic_long_jump_canonical_15pct_test (n=38)",
+        "n_test": 38,
+        "MAE_m": 0.3831,
+        "RMSE_m": 0.4518,
+        "MedAE_m": 0.3703,
+        "R2": 0.5626,
+        "error_distribution": {
+          "min_err": -1.1327,
+          "p25_abs_err": 0.2153,
+          "p50_abs_err": 0.3703,
+          "p75_abs_err": 0.4763,
+          "p90_abs_err": 0.6753,
+          "max_abs_err": 1.1327,
+          "mean_bias": -0.2942
+        },
+        "actual_vs_predicted_sample": [
+          {
+            "idx": 0,
+            "actual_m": 6.47,
+            "predicted_m": 6.503,
+            "abs_error_m": 0.033
+          },
+          {
+            "idx": 1,
+            "actual_m": 7.933,
+            "predicted_m": 7.569,
+            "abs_error_m": 0.364
+          },
+          {
+            "idx": 2,
+            "actual_m": 5.844,
+            "predicted_m": 6.325,
+            "abs_error_m": 0.481
+          },
+          {
+            "idx": 3,
+            "actual_m": 7.762,
+            "predicted_m": 7.012,
+            "abs_error_m": 0.75
+          },
+          {
+            "idx": 4,
+            "actual_m": 7.714,
+            "predicted_m": 7.448,
+            "abs_error_m": 0.265
+          },
+          {
+            "idx": 5,
+            "actual_m": 6.644,
+            "predicted_m": 6.467,
+            "abs_error_m": 0.177
+          },
+          {
+            "idx": 6,
+            "actual_m": 6.926,
+            "predicted_m": 6.578,
+            "abs_error_m": 0.348
+          },
+          {
+            "idx": 7,
+            "actual_m": 7.88,
+            "predicted_m": 7.419,
+            "abs_error_m": 0.461
+          },
+          {
+            "idx": 8,
+            "actual_m": 7.282,
+            "predicted_m": 7.086,
+            "abs_error_m": 0.195
+          },
+          {
+            "idx": 9,
+            "actual_m": 7.523,
+            "predicted_m": 7.187,
+            "abs_error_m": 0.337
+          }
+        ]
+      }
+    ],
+    "flask_standalone_ood_clipped_prediction": 7.352551
+  }
+}

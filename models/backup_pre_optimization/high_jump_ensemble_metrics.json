@@ -1,0 +1,40 @@
+{
+  "sport": "high_jump",
+  "model_type": "Stacking",
+  "feature_columns": [
+    "takeoff_angle",
+    "vertical_velocity",
+    "com_peak_height",
+    "arch_angle",
+    "arm_swing_speed",
+    "curve_efficiency",
+    "vert_x_height",
+    "vert_x_angle",
+    "arm_x_curve",
+    "vert_squared",
+    "height_squared",
+    "angle_sin",
+    "angle_cos",
+    "arch_norm",
+    "vert_arm",
+    "energy_proxy"
+  ],
+  "raw_feature_columns": [
+    "takeoff_angle",
+    "vertical_velocity",
+    "com_peak_height",
+    "arch_angle",
+    "arm_swing_speed",
+    "curve_efficiency"
+  ],
+  "target": "height",
+  "test_r2": 0.746388,
+  "test_rmse": 0.065158,
+  "test_mae": 0.050087,
+  "cv_r2_mean": 0.750236,
+  "cv_r2_std": 0.020416,
+  "cv_rmse_mean": 0.059763,
+  "training_samples": 250,
+  "total_features": 16,
+  "timestamp": "2026-03-27T13:07:42.293210"
+}

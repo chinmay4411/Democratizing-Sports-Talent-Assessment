@@ -1,0 +1,413 @@
+{
+  "phase11_and_14d_endpoints": {
+    "fastapi": [
+      {
+        "endpoint": "GET /health",
+        "case": "health_ok",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 3.15,
+        "detail": "{'status': 'ok', 'device': 'cuda', 'model_parameters': 451044}"
+      },
+      {
+        "endpoint": "POST /predict",
+        "case": "predict_valid",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 924.51,
+        "detail": "dist=0.974"
+      },
+      {
+        "endpoint": "POST /predict",
+        "case": "predict_bad_shape",
+        "http_status": 400,
+        "expected": 400,
+        "status": "PASS",
+        "latency_ms": 4.32,
+        "detail": "Expected shape (T, 17, 3), got (30, 5, 3)"
+      },
+      {
+        "endpoint": "POST /predict",
+        "case": "predict_missing_poses",
+        "http_status": 422,
+        "expected": 422,
+        "status": "PASS",
+        "latency_ms": 2.72,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /predict",
+        "case": "predict_zero_fps_edge",
+        "http_status": 422,
+        "expected": [
+          400,
+          422
+        ],
+        "status": "PASS",
+        "latency_ms": 6.57,
+        "detail": "{\"detail\":[{\"type\":\"greater_than\",\"loc\":[\"body\",\"fps\"],\"msg\":\"Input should be greater than 0\",\"input\":0.0,\"ctx\":{\"gt\":0.0}}]}"
+      },
+      {
+        "endpoint": "POST /analyze",
+        "case": "analyze_batch_ranking",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 78.07,
+        "detail": "n_athletes=2"
+      },
+      {
+        "endpoint": "GET /evaluations",
+        "case": "evaluations_get",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 5.81,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /evaluations",
+        "case": "evaluations_missing_fields",
+        "http_status": 422,
+        "expected": 422,
+        "status": "PASS",
+        "latency_ms": 3.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /predict",
+        "case": "case_d_missing_model_503",
+        "http_status": 503,
+        "expected": 503,
+        "status": "PASS",
+        "latency_ms": 5.26,
+        "detail": "Model not loaded"
+      }
+    ],
+    "flask": [
+      {
+        "endpoint": "GET /",
+        "case": "docs_json",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 1.95,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /app",
+        "case": "dashboard_html",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 102.01,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /health",
+        "case": "health",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 0.96,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /models/info",
+        "case": "models_info",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 23.51,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/overview/stats",
+        "case": "overview_stats",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 90.67,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/athletes",
+        "case": "athletes_list",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 3.53,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/sessions",
+        "case": "sessions_list",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 13.57,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/assessments/history",
+        "case": "assessments_history",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 17.34,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/assessments/nonexistent_id_999",
+        "case": "assessment_404",
+        "http_status": 404,
+        "expected": 404,
+        "status": "PASS",
+        "latency_ms": 2.76,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /output/missing_file_xyz.png",
+        "case": "output_404",
+        "http_status": 404,
+        "expected": 404,
+        "status": "PASS",
+        "latency_ms": 0.96,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /uploads/missing_file_xyz.webm",
+        "case": "uploads_404",
+        "http_status": 404,
+        "expected": 404,
+        "status": "PASS",
+        "latency_ms": 0.77,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/evaluations?limit=5",
+        "case": "evaluations_get",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 2.22,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/auth/me",
+        "case": "auth_me_unauth",
+        "http_status": 401,
+        "expected": 401,
+        "status": "PASS",
+        "latency_ms": 0.52,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /api/v1/athletes/profile",
+        "case": "profile_unauth",
+        "http_status": 401,
+        "expected": 401,
+        "status": "PASS",
+        "latency_ms": 0.45,
+        "detail": ""
+      },
+      {
+        "endpoint": "GET /assets/index-DewEqQBy.js",
+        "case": "serve_dist_js_asset",
+        "http_status": 200,
+        "expected": 200,
+        "status": "PASS",
+        "latency_ms": 2.73,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /api/v1/auth/register",
+        "case": "register_invalid_email",
+        "http_status": 400,
+        "expected": 400,
+        "status": "PASS",
+        "latency_ms": 0.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /api/v1/auth/login",
+        "case": "login_bad_creds",
+        "http_status": 401,
+        "expected": 401,
+        "status": "PASS",
+        "latency_ms": 0.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /api/v1/athletes",
+        "case": "create_athlete_missing_name",
+        "http_status": 400,
+        "expected": 400,
+        "status": "PASS",
+        "latency_ms": 0.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /api/v1/sessions/upload",
+        "case": "session_upload_no_file",
+        "http_status": 400,
+        "expected": 400,
+        "status": "PASS",
+        "latency_ms": 0.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /api/v1/evaluations",
+        "case": "evaluations_post_missing_fields",
+        "http_status": 400,
+        "expected": 400,
+        "status": "PASS",
+        "latency_ms": 0.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /train",
+        "case": "train_invalid_sport",
+        "http_status": 400,
+        "expected": 400,
+        "status": "PASS",
+        "latency_ms": 0.0,
+        "detail": ""
+      },
+      {
+        "endpoint": "POST /analyze",
+        "case": "case_d_missing_model_500",
+        "http_status": 500,
+        "expected": 500,
+        "status": "PASS",
+        "latency_ms": 1970.54,
+        "detail": "{'error': 'No trained model found for long_jump. Train models first.'}"
+      }
+    ]
+  },
+  "phase12_isolated_database": {
+    "tests": [
+      {
+        "test": "user_insert_and_duplicate_email_blocked",
+        "status": "PASS"
+      },
+      {
+        "test": "profile_upsert_update",
+        "status": "PASS"
+      },
+      {
+        "test": "assessment_create_read_consistency_timestamps",
+        "status": "PASS"
+      },
+      {
+        "test": "session_and_overview_aggregation",
+        "status": "PASS"
+      },
+      {
+        "test": "cascade_delete_user_cleans_assessments",
+        "status": "PASS"
+      },
+      {
+        "test": "evaluation_logger_insert_read_error_calc",
+        "status": "PASS"
+      }
+    ],
+    "schema_tables": {
+      "assessment_reports": [
+        "id",
+        "assessment_id",
+        "report_json",
+        "strengths",
+        "weaknesses",
+        "recommendations",
+        "created_at"
+      ],
+      "assessments": [
+        "id",
+        "athlete_id",
+        "sport",
+        "status",
+        "video_filename",
+        "keypoints_url",
+        "error_message",
+        "submitted_at",
+        "completed_at"
+      ],
+      "athlete_profiles": [
+        "id",
+        "user_id",
+        "full_name",
+        "sport_preference",
+        "height_cm",
+        "weight_kg",
+        "experience_level",
+        "created_at"
+      ],
+      "biomechanical_metrics": [
+        "id",
+        "assessment_id",
+        "approach_speed",
+        "takeoff_angle",
+        "jump_height",
+        "jump_distance",
+        "air_time",
+        "knee_angle",
+        "torso_angle",
+        "symmetry_score",
+        "technique_score",
+        "technique_grade"
+      ],
+      "model_versions": [
+        "id",
+        "version_tag",
+        "sport",
+        "model_type",
+        "test_mae",
+        "is_active",
+        "trained_at"
+      ],
+      "training_sessions": [
+        "id",
+        "athlete_id",
+        "session_name",
+        "sport",
+        "status",
+        "duration_seconds",
+        "recording_filename",
+        "summary_metrics",
+        "created_at"
+      ],
+      "users": [
+        "id",
+        "email",
+        "hashed_password",
+        "role",
+        "is_active",
+        "created_at"
+      ]
+    },
+    "crud_total_ms": 930.79
+  },
+  "phase15_performance_stability": {
+    "fastapi_predict_25_calls_ms": {
+      "min": 35.28,
+      "p50": 41.04,
+      "p95": 47.2,
+      "max": 49.71
+    },
+    "flask_db_overview_20_calls_ms": {
+      "min": 18.95,
+      "p50": 21.08,
+      "p95": 22.84,
+      "max": 24.2
+    },
+    "concurrent_flask_health_16x": "PASS",
+    "rss_memory_start_mb": 1018.49,
+    "rss_memory_end_mb": 1019.64,
+    "rss_memory_delta_mb": 1.15,
+    "cpu_user_delta_sec": 1.344,
+    "cpu_system_delta_sec": 0.25
+  }
+}

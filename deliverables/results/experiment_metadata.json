@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-30T18:23:16.946254",
+  "random_seed": 42,
+  "python_version": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy_version": "1.24.3",
+  "pandas_version": "2.0.3",
+  "real_world_experiments": [
+    {
+      "sport": "long_jump",
+      "experiment": "A/B/C (Synthetic-only / Real-only / Hybrid on Real-world Test)",
+      "status": "INSUFFICIENT_REAL_WORLD_DATA",
+      "reason": "real_world_long_jump.csv not found; no labeled real-world videos with ground-truth measurements in repository."
+    },
+    {
+      "sport": "high_jump",
+      "experiment": "A/B/C (Synthetic-only / Real-only / Hybrid on Real-world Test)",
+      "status": "INSUFFICIENT_REAL_WORLD_DATA",
+      "reason": "real_world_high_jump.csv not found; no labeled real-world videos with ground-truth measurements in repository."
+    }
+  ]
+}

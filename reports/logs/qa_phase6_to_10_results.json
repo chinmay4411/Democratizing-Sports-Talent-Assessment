@@ -1,0 +1,376 @@
+{
+  "phase6_pose_estimation": {
+    "video_pose_audit": [
+      {
+        "source": "athletepose3d_example_mp4",
+        "frames_tested": 90,
+        "frames_with_pose": 0,
+        "detection_rate_pct": 0.0,
+        "fps": 13.83,
+        "mean_lr_shin_asymmetry_norm_torso": null,
+        "joint_visibility_summary": {
+          "nose": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_shoulder": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_shoulder": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_elbow": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_elbow": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_wrist": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_wrist": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_hip": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_hip": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_knee": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_knee": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_ankle": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_ankle": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_heel": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_heel": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "left_foot_index": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          },
+          "right_foot_index": {
+            "mean_vis": 0.0,
+            "pct_visible_ge_0.5": 0.0
+          }
+        }
+      },
+      {
+        "source": "webcam_recording_webm",
+        "frames_tested": 90,
+        "frames_with_pose": 80,
+        "detection_rate_pct": 88.89,
+        "fps": 13.54,
+        "mean_lr_shin_asymmetry_norm_torso": 0.1398,
+        "joint_visibility_summary": {
+          "nose": {
+            "mean_vis": 0.9999,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_shoulder": {
+            "mean_vis": 1.0,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_shoulder": {
+            "mean_vis": 0.9997,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_elbow": {
+            "mean_vis": 0.9965,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_elbow": {
+            "mean_vis": 0.381,
+            "pct_visible_ge_0.5": 32.5
+          },
+          "left_wrist": {
+            "mean_vis": 0.9937,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_wrist": {
+            "mean_vis": 0.7245,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_hip": {
+            "mean_vis": 0.9999,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_hip": {
+            "mean_vis": 0.9999,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_knee": {
+            "mean_vis": 0.9942,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_knee": {
+            "mean_vis": 0.8244,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_ankle": {
+            "mean_vis": 0.9921,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_ankle": {
+            "mean_vis": 0.8864,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_heel": {
+            "mean_vis": 0.9822,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_heel": {
+            "mean_vis": 0.874,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "left_foot_index": {
+            "mean_vis": 0.991,
+            "pct_visible_ge_0.5": 100.0
+          },
+          "right_foot_index": {
+            "mean_vis": 0.8899,
+            "pct_visible_ge_0.5": 100.0
+          }
+        }
+      }
+    ],
+    "robustness_perturbations": [],
+    "external_archives_rgb_audit": {
+      "jump_broadcast_rgb_frames_local": 0,
+      "youtube_skijump_rgb_frames_local": 0,
+      "note": "Downloaded zips include CSV keypoint annotations + DensePose body-part ID segmentation masks only; raw YouTube video frames must be fetched from video_download_links.txt.",
+      "jb_silhouette_mask_mediapipe_detection_out_of_20": 6,
+      "sj_silhouette_mask_mediapipe_detection_out_of_20": 2
+    },
+    "screenshots": [
+      "reports/screenshots/pose_example_mp4_overlay.png",
+      "reports/screenshots/pose_lighting_resolution_robustness.png"
+    ]
+  },
+  "phase7_feature_engineering": [
+    {
+      "test": "utils.calculate_angle_90_and_180",
+      "actual": [
+        90.0,
+        179.9838
+      ],
+      "expected": [
+        90.0,
+        180.0
+      ],
+      "status": "FAIL"
+    },
+    {
+      "test": "extract_long_jump_controlled_projectile",
+      "actual": [
+        20.0,
+        0.45,
+        0.6667,
+        0.4792,
+        0.85,
+        0.005
+      ],
+      "expected_flight_time_sec": 0.6667,
+      "has_nan": false,
+      "status": "PASS"
+    },
+    {
+      "test": "missing_shoulders_long_jump",
+      "status": "FAIL",
+      "detail": "FAIL_CRASH: ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (4,) + inhomogeneous part."
+    },
+    {
+      "test": "missing_right_shoulder_high_jump",
+      "status": "FAIL",
+      "detail": "FAIL_CRASH: TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'"
+    },
+    {
+      "test": "zero_fps_initialization",
+      "status": "FAIL",
+      "detail": "FAIL_CRASH: ZeroDivisionError: float division by zero"
+    },
+    {
+      "test": "advanced_lj_and_3d_physics_features",
+      "adv_feature_count": 15,
+      "phys_3d_shape": [
+        15
+      ],
+      "has_nan": false,
+      "status": "FAIL"
+    }
+  ],
+  "phase8_to_10_video_and_jump_workflows": [
+    {
+      "case": "real_mp4_example_long_jump",
+      "sport": "long_jump",
+      "http_status": 400,
+      "expected_ok": true,
+      "status": "FAIL",
+      "wall_ms": 73531.41,
+      "rss_mb_after": 455.2,
+      "rss_delta_mb": 0.7,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility."
+    },
+    {
+      "case": "real_mp4_example_high_jump",
+      "sport": "high_jump",
+      "http_status": 400,
+      "expected_ok": true,
+      "status": "FAIL",
+      "wall_ms": 71899.82,
+      "rss_mb_after": 455.1,
+      "rss_delta_mb": -0.12,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility."
+    },
+    {
+      "case": "real_webm_114130_long_jump",
+      "sport": "long_jump",
+      "http_status": 200,
+      "expected_ok": true,
+      "status": "PASS",
+      "wall_ms": 40408.13,
+      "rss_mb_after": 514.3,
+      "rss_delta_mb": 59.23,
+      "predicted_value": 9.5,
+      "data_quality": {
+        "frames_processed": 498,
+        "mean_landmark_visibility": 0.8317,
+        "out_of_distribution": true,
+        "quality_status": "OOD_WARNING"
+      },
+      "model_info": {
+        "type": "Optimized_StackingEnsemble",
+        "version": "optimized_v2"
+      },
+      "error_message": null
+    },
+    {
+      "case": "degenerate_25B_webm_stub",
+      "sport": "long_jump",
+      "http_status": 500,
+      "expected_ok": false,
+      "status": "FAIL",
+      "wall_ms": 2290.57,
+      "rss_mb_after": 537.0,
+      "rss_delta_mb": 22.65,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Cannot open video: C:\\code\\sports-biomechanics-ai\\uploads\\20261130_230617_qa_stub.webm"
+    },
+    {
+      "case": "black_frames_no_athlete_mp4",
+      "sport": "long_jump",
+      "http_status": 400,
+      "expected_ok": false,
+      "status": "PASS",
+      "wall_ms": 1965.24,
+      "rss_mb_after": 539.1,
+      "rss_delta_mb": 0.89,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility."
+    },
+    {
+      "case": "black_frames_no_athlete_avi",
+      "sport": "long_jump",
+      "http_status": 400,
+      "expected_ok": false,
+      "status": "PASS",
+      "wall_ms": 1949.38,
+      "rss_mb_after": 538.4,
+      "rss_delta_mb": -0.64,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility."
+    },
+    {
+      "case": "ultra_short_2frame_mp4",
+      "sport": "long_jump",
+      "http_status": 400,
+      "expected_ok": false,
+      "status": "PASS",
+      "wall_ms": 419.73,
+      "rss_mb_after": 538.7,
+      "rss_delta_mb": 0.32,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Insufficient pose data extracted. Ensure clear athlete visibility."
+    },
+    {
+      "case": "corrupted_bytes_mp4",
+      "sport": "long_jump",
+      "http_status": 500,
+      "expected_ok": false,
+      "status": "FAIL",
+      "wall_ms": 743.72,
+      "rss_mb_after": 542.6,
+      "rss_delta_mb": 3.82,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Cannot open video: C:\\code\\sports-biomechanics-ai\\uploads\\20261130_230624_qa_corrupt.mp4"
+    },
+    {
+      "case": "empty_0B_mp4",
+      "sport": "long_jump",
+      "http_status": 500,
+      "expected_ok": false,
+      "status": "FAIL",
+      "wall_ms": 660.11,
+      "rss_mb_after": 543.8,
+      "rss_delta_mb": 1.29,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Cannot open video: C:\\code\\sports-biomechanics-ai\\uploads\\20261130_230624_qa_empty.mp4"
+    },
+    {
+      "case": "invalid_extension_txt",
+      "sport": "long_jump",
+      "http_status": 400,
+      "expected_ok": false,
+      "status": "PASS",
+      "wall_ms": 3.03,
+      "rss_mb_after": 543.8,
+      "rss_delta_mb": 0.0,
+      "predicted_value": null,
+      "data_quality": null,
+      "model_info": null,
+      "error_message": "Invalid file type. Use MP4, AVI, or MOV"
+    }
+  ]
+}

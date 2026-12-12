@@ -1,0 +1,85 @@
+{
+  "sport": "long_jump",
+  "selected_model": "Optimized_StackingEnsemble",
+  "selected_by": "validation_R2",
+  "scaler": "StandardScaler",
+  "feature_columns": [
+    "takeoff_angle",
+    "horizontal_velocity",
+    "flight_time",
+    "knee_power_index",
+    "com_max_height",
+    "landing_stability",
+    "vel_x_time",
+    "vel_x_angle",
+    "power_x_height",
+    "vel_squared",
+    "flight_squared",
+    "angle_sin",
+    "angle_cos",
+    "stability_inv",
+    "vel_power",
+    "momentum_proxy"
+  ],
+  "raw_feature_columns": [
+    "takeoff_angle",
+    "horizontal_velocity",
+    "flight_time",
+    "knee_power_index",
+    "com_max_height",
+    "landing_stability"
+  ],
+  "val_R2": 0.7902,
+  "test_metrics": {
+    "sport": "long_jump",
+    "model": "Optimized_StackingEnsemble",
+    "scaler": "StandardScaler",
+    "n_features": 16,
+    "val_MAE": 0.1866,
+    "val_RMSE": 0.2377,
+    "val_R2": 0.7902,
+    "test_MAE": 0.1961,
+    "test_RMSE": 0.2617,
+    "test_R2": 0.8532,
+    "inference_ms_per_sample": 54.261
+  },
+  "scaler_cv_comparison": {
+    "StandardScaler": 0.675887094671726,
+    "RobustScaler": 0.675887094671726
+  },
+  "top_features_xgb": [
+    [
+      "momentum_proxy",
+      0.3055
+    ],
+    [
+      "vel_x_time",
+      0.1686
+    ],
+    [
+      "vel_power",
+      0.0788
+    ],
+    [
+      "vel_x_angle",
+      0.0622
+    ],
+    [
+      "angle_cos",
+      0.0564
+    ],
+    [
+      "horizontal_velocity",
+      0.0478
+    ],
+    [
+      "landing_stability",
+      0.0475
+    ],
+    [
+      "vel_squared",
+      0.0376
+    ]
+  ],
+  "trained_at": "2026-11-30T18:45:58.488588"
+}

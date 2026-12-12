@@ -1,0 +1,63 @@
+{
+  "sport": "long_jump",
+  "selected_model": "Ridge_v3",
+  "model_name": "Ridge_v3",
+  "selected_by": "validation_R2_5fold_CV_tuned",
+  "alpha": 5.0,
+  "cv_r2_mean": 0.7678,
+  "n_features": 16,
+  "feature_columns": [
+    "takeoff_angle",
+    "horizontal_velocity",
+    "flight_time",
+    "knee_power_index",
+    "com_max_height",
+    "landing_stability",
+    "vel_x_time",
+    "vel_x_angle",
+    "power_x_height",
+    "vel_squared",
+    "flight_squared",
+    "angle_sin",
+    "angle_cos",
+    "stability_inv",
+    "vel_power",
+    "momentum_proxy"
+  ],
+  "raw_feature_columns": [
+    "takeoff_angle",
+    "horizontal_velocity",
+    "flight_time",
+    "knee_power_index",
+    "com_max_height",
+    "landing_stability"
+  ],
+  "scaler": "StandardScaler",
+  "split": {
+    "train": 174,
+    "val": 38,
+    "test": 38
+  },
+  "val_MAE": 0.1859,
+  "val_RMSE": 0.2394,
+  "val_R2": 0.7872,
+  "test_metrics": {
+    "sport": "long_jump",
+    "model": "Ridge_v3",
+    "scaler": "StandardScaler",
+    "n_features": 16,
+    "val_MAE": 0.1859,
+    "val_RMSE": 0.2394,
+    "val_R2": 0.7872,
+    "test_MAE": 0.1933,
+    "test_RMSE": 0.2623,
+    "test_R2": 0.8526,
+    "inference_ms_per_sample": 0.067
+  },
+  "comparison_vs_optimized_stacking": {
+    "ridge_v3_val_R2": 0.7872,
+    "stacking_v2_val_R2": 0.7902,
+    "winner_by_val_R2": "Optimized_StackingEnsemble"
+  },
+  "trained_at": "2026-11-30T16:57:09.697826+00:00"
+}

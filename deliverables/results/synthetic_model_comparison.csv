@@ -1,0 +1,9 @@
+sport,model,train_dataset,val_dataset,test_dataset,val_MAE,val_RMSE,val_R2,test_MAE,test_RMSE,test_R2,test_MAPE_pct,cv5_R2_mean,cv5_R2_std,cv5_RMSE_mean
+long_jump,DecisionTree,synthetic_long_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.2986,0.3838,0.453,0.3061,0.3972,0.6619,4.3,0.4502,0.1662,0.405
+long_jump,RandomForest,synthetic_long_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.2196,0.2995,0.6668,0.2492,0.3468,0.7422,3.57,0.6992,0.0691,0.3058
+long_jump,XGBoost,synthetic_long_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.1943,0.2728,0.7236,0.236,0.3156,0.7866,3.36,0.7191,0.1013,0.2918
+long_jump,StackingEnsemble,synthetic_long_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.1861,0.2368,0.7918,0.1943,0.2609,0.8542,2.77,0.7546,0.0601,0.2758
+high_jump,DecisionTree,synthetic_high_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.0605,0.0813,0.5057,0.0755,0.0983,0.4019,3.36,0.4871,0.1244,0.0817
+high_jump,RandomForest,synthetic_high_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.0447,0.0603,0.7279,0.0621,0.0777,0.6269,2.78,0.683,0.0893,0.0638
+high_jump,XGBoost,synthetic_high_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.0463,0.0602,0.7287,0.0592,0.0737,0.6645,2.65,0.7076,0.0634,0.0618
+high_jump,StackingEnsemble,synthetic_high_jump_csv (n=174),synthetic_val (n=38),synthetic_test (n=38),0.0392,0.047,0.8344,0.0506,0.068,0.7144,2.26,0.7341,0.1044,0.0578

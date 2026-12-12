@@ -1,0 +1,10 @@
+feature,status,detail
+Flask /health,PASS,HTTP 200
+Flask /models/info & Model Loading,PASS,"HTTP 200, models=7"
+Frontend Dashboard /app,PASS,HTTP 200
+Auth & Database User Operations,PASS,"reg=409, login=200"
+API Error Handling (400),PASS,"no_video=400, bad_sport=400"
+Video Upload & Long Jump /analyze (Optimized v2),PASS,"HTTP 200, pred=7.3525507953800515, ms=34295.06"
+High Jump /analyze (Separate Model),PASS,"HTTP 200, pred=1.211760258278622"
+Evaluation Logging & Assessment History,PASS,"eval_post=201, eval_get=200, history=200"
+FastAPI /health & /evaluations,PASS,"health=200, evals=200"

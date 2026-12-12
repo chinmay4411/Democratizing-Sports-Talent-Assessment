@@ -1,34 +1,84 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+
+# C extensions
 *.so
-*.egg-info/
-dist/
+
+# Distribution / packaging
+.Python
 build/
+develop-eggs/
+dist/
+downloads/
 eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
 *.egg
+MANIFEST
 
 # Virtual environments
 venv/
+.venv/
 env/
-.env/
+ENV/
+env.bak/
+venv.bak/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
 
-# OS
-Thumbs.db
-.DS_Store
-
-# Data/Models (large files)
-*.h5
-*.pkl
-*.joblib
-*.onnx
-
-# Logs
+# Local runtime & confidential/generated data
+uploads/*
+!uploads/.gitkeep
+output/*
+!output/.gitkeep
+!output/evaluation_report.json
+!output/training_history.json
+data/keypoints_cache/*
+!data/keypoints_cache/.gitkeep
+/logs/
 *.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+
+# Frontend dependencies & build outputs
+frontend/node_modules/
+node_modules/
+frontend/dist/
+
+# MediaPipe / OS / archive metadata files
+.DS_Store
+Thumbs.db
+__MACOSX/
+._*

@@ -1,0 +1,9 @@
+sport,model,n_test,accuracy,precision_weighted,recall_weighted,f1_weighted
+long_jump,DecisionTree,38,0.6579,0.6132,0.6579,0.6287
+long_jump,RandomForest,38,0.7368,0.7218,0.7368,0.7116
+long_jump,XGBoost,38,0.7632,0.6736,0.7632,0.7101
+long_jump,StackingEnsemble,38,0.7895,0.7531,0.7895,0.7647
+high_jump,DecisionTree,38,0.6842,0.6886,0.6842,0.6776
+high_jump,RandomForest,38,0.7368,0.7049,0.7368,0.7151
+high_jump,XGBoost,38,0.7895,0.7789,0.7895,0.7715
+high_jump,StackingEnsemble,38,0.7632,0.7241,0.7632,0.7375
